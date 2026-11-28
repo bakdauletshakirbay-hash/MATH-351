@@ -189,13 +189,11 @@ work} neatly and concisely and \emph{clearly indicate your final answer.}
 \approx 6.320\times10^{-4}.
 \]
 
-\yours{C \correct}
 \end{solution}
 
 \begin{solution}{2. Answer: B}
 $\delta=\dfrac{\mathrm{fl}(x)-x}{x}$ is the relative representation (round-off)
 error; $\varepsilon$ is the machine epsilon / unit round-off.
-\yours{B \correct}
 \end{solution}
 
 \begin{solution}{3. Answer: D ($1/8$)}
@@ -208,13 +206,11 @@ f'''(x)=\frac{2}{(1+x)^3}\le 2 \text{ on } [0,2].
 \left|\tfrac12\cdot\left(-\tfrac12\right)\cdot\left(-\tfrac32\right)\right|
 =\frac13\cdot\frac38=\frac18.
 \]
-\yours{D \correct}
 \end{solution}
 
 \begin{solution}{4. Answer: A (3.75, 3.74)}
 Rounding $3.7468$: the third decimal is $6\ge5$, so $3.75$.
 Chopping: drop everything after two decimals, $3.74$.
-\yours{A \correct}
 \end{solution}
 
 \begin{solution}{5. Answer: C (Quadratic)}
@@ -227,7 +223,6 @@ When $g'(p)=0$ and $g''(p)\neq0$ the fixed-point iteration converges
 \emph{quadratically}. (This iteration is exactly Newton's method for $x^2-5=0$.)
 Numerically: $x_0=2$, $x_1=2.25$, $x_2=2.236111$, $x_3=2.236068$ --- the number of
 correct digits roughly doubles each step.
-\yours{B (Linear) \wrong}
 \end{solution}
 
 \begin{solution}{6. Answer: A}
@@ -235,7 +230,6 @@ With $x_0,x_1$ the first new point of both methods is the $x$-intercept of the s
 secant line, so it is identical. Afterwards the secant method always uses the two
 most recent points, while false position keeps the pair that brackets the root,
 so the sequences can differ.
-\yours{A \correct}
 \end{solution}
 
 \subsection*{Part 2}
@@ -273,9 +267,6 @@ P_4(0.05)&=1+0.25(0.22140)-0.09375(0.04902)+0.0546875(0.01086)-0.0375977(0.00238
 \end{align*}
 \final{f(0.05)\approx 1.05126}
 (The data are $e^x$; $e^{0.05}=1.051271$.)
-\yours{$1.05209$ \wrong. Your difference table is correct; the error is in evaluating
-the polynomial. Note the sign pattern: the $\Delta^2$ and $\Delta^4$ terms are
-\emph{negative} because $s-1<0$ and $s-3<0$ (with $0<s<1$).}
 \end{solution}
 
 \begin{solution}{8. Answer: $a=-10,\ b=11,\ c=-\tfrac52,\ d=\tfrac14$}
@@ -298,9 +289,6 @@ Subtract: $12d=3\Rightarrow d=\tfrac14$. Then $2c=-2-12d=-5\Rightarrow c=-\tfrac
 Then $b=4-4c-12d=4+10-3=11$, and $a=4-2b-4c-8d=4-22+10-2=-10$.
 \final{a=-10,\quad b=11,\quad c=-\tfrac52,\quad d=\tfrac14}
 Check: $S_1'(4)=11-20+12=3$ \correct.
-\yours{$a=-17,\ b=11,\ c=\tfrac18,\ d=-\tfrac3{16}$ \wrong. Your four equations are
-correct; the slip is in the elimination ($4c+36d=-1$ and $2c+12d=-2$ do not give
-$40c=5$).}
 \end{solution}
 
 \begin{solution}{9. Answers: (a) $1.55556,\ 1.29791,\ 1.15539$; (b) $0,\ 6,\ 2$; (c) $\tfrac12$, linear}
@@ -327,9 +315,6 @@ In general Newton's method at a root of multiplicity $m$ has
 $e_{n+1}/e_n\to 1-\tfrac1m$, here $1-\tfrac12=\tfrac12$.
 Numerically: $e_2/e_1=0.536$, $e_3/e_2=0.522\to0.5$.
 \final{\lim\frac{|e_{n+1}|}{|e_n|}=\tfrac12,\ \text{linear}}
-\yours{(a) $1.55556,\ 1.29791,\ 1.15539$ \correct; (b) $0,\ 6,\ 2$ \correct;
-(c) limit $=1$ \wrong\ (should be $\tfrac12$; a limit of $1$ would be
-\emph{sub}linear), linear \correct.}
 \end{solution}
 
 \subsection*{Part 3 (Bonus)}
@@ -345,8 +330,6 @@ Since $2^{14}=16384$ and $2^{15}=32768$:
 \final{b-a=3,\qquad n=15}
 (If your class uses the bound $\tfrac{b-a}{2^{n+1}}$, then $b-a=6$ and
 $6/2^{n+1}<10^{-4}$ again gives $n=15$.)
-\yours{(a) $3/512$ \wrong; (b) $n=4$ \wrong\ --- the bisection bound halves the
-interval each step, so the base is $2$, not $e$: $2^n$, not $e^{n+1}$.}
 \end{solution}
 
 \end{document}
