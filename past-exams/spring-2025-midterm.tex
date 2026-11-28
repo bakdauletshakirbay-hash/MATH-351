@@ -1,0 +1,135 @@
+\input{../preamble}
+\fancyhead[L]{Math 351 1L Numerical Methods}
+\fancyhead[R]{Midterm Exam, Spring 2025 (14/03/25)}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Math 351 1L Numerical Methods}\\[2pt]
+  {\large Midterm Exam --- Spring 2025}\\[2pt]
+  Date: 14/03/25 \quad Time limit: 15:00 until 15:50 \quad Total: 80 points
+\end{center}
+
+\section*{Part 1: Multiple Choice questions}
+\emph{Directions:} Mark the correct choice and write only one choice in the provided space.
+
+\begin{enumerate}
+\item \pts{5} The fixed point iteration method defined as $x_{n+1}=g(x_n)$ converges if
+  \begin{inlinechoices}
+    \item $|g'(x)|>1$ \item $|g'(x)|=1$ \item $|g'(x)|=0$ \item $|g'(x)|<1$
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{5} If $f(x)$ is a continuous function in $[a,b]$, and $f(a)\cdot f(b)<0$,
+  then for $f(x)=0$, there is(are) \blank{} in the domain $[a,b]$.
+  \begin{choices}
+    \item at least one root
+    \item one root
+    \item an undeterminable number of roots
+    \item no roots
+  \end{choices}
+  \ans{}
+
+\item \pts{5} Which of the following is a suitable fixed point iteration for solving
+  the equation $\cos(x)-x=0$?
+  \begin{enumerate}[label=\Roman*,leftmargin=3em,itemsep=0pt]
+    \item $x_{k+1}=\cos(x_k)$
+    \item $x_{k+1}=\cos^{-1}(x_k)$
+    \item $x_{k+1}=x_k+\tan(x_k)$
+  \end{enumerate}
+  \begin{inlinechoices}
+    \item I \item I and II only \item I and III only \item I, II and III
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{5} Consider the interpolating polynomial for $f(x)=x^3$ based on the
+  points $(0,0)$, $(1,1)$ and $(2,8)$. Find an upper bound for the interpolation
+  error at the point $x=\frac12$.
+  \begin{inlinechoices}
+    \item $\frac16$ \item $\frac{15}{8}$ \item $\frac38$ \item 1
+  \end{inlinechoices}
+  \ans{}
+\end{enumerate}
+
+\section*{Part 2: Problems}
+\emph{Directions:} Present your solutions in the space provided. Show all your work
+neatly and concisely and clearly indicate your final answer.
+
+\begin{enumerate}\setcounter{enumi}{4}
+\item \pts{20} We have $x=0.2025$ and $y=0.0025$. Use three-digit arithmetic after
+  the decimal point to approximate $x+y$ and find the absolute error using rounding.
+
+  \hfill Absolute Error $=\blank$
+
+\item \pts{20} Use the Secant Method to approximate the root of the equation
+  \[ x^2-2=0. \]
+  Choose the initial guesses $p_0=2$ and $p_1=1$. Compute $p_2$. Compare your final
+  approximation with the exact root $\sqrt2=1.41$ by providing the absolute error.
+
+  \hfill $p_2=\blank$\qquad Absolute error $=\blank$
+
+\item \pts{20} A clamped cubic spline $s$ for a function is defined on $[1,3]$ by
+  \[
+  S(x)=\begin{cases}
+    S_0(x)=4(x-1)+6(x-1)^2+(x-1)^3, & \text{if } 1\le x\le 2,\\
+    S_1(x)=a+b(x-2)+c(x-2)^2+d(x-2)^3, & \text{if } 2\le x\le 3.
+  \end{cases}
+  \]
+  Given $f'(1)=f'(3)$, find $a$, $b$, $c$, and $d$.
+
+  \hfill $a=\blank\quad b=\blank\quad c=\blank\quad d=\blank$
+\end{enumerate}
+
+\newpage
+\section*{Solutions}
+
+\begin{solution}{1. Answer: D}
+Fixed-point theorem: if $g$ maps $[a,b]$ into itself and $|g'(x)|\le k<1$ there,
+the iteration converges (locally: $|g'(p)|<1$).
+\end{solution}
+
+\begin{solution}{2. Answer: A}
+Intermediate Value Theorem: a sign change guarantees \emph{at least one} root (there
+could be 3, 5, \dots).
+\end{solution}
+
+\begin{solution}{3. Official key: B (I and II only)}
+I and II are both rearrangements of $x=\cos x$, so they have the correct fixed
+point. III has fixed points where $\tan x=0$, i.e.\ $x=k\pi$ --- wrong equation.
+\note{Strictly speaking only I actually \emph{converges}: at $p\approx0.739085$,
+$|g_{\rm I}'(p)|=|\sin p|\approx0.674<1$, but for II
+$|g_{\rm II}'(p)|=1/\sqrt{1-p^2}\approx1.48>1$, so iteration II is repelling.
+If ``suitable'' means ``converges'', the answer would be A. The key says B.}
+\end{solution}
+
+\begin{solution}{4. Answer: C ($3/8$)}
+$|f(x)-P_2(x)|\le\dfrac{\max|f'''|}{3!}|x(x-1)(x-2)|=\dfrac{6}{6}\cdot
+\left|\tfrac12\cdot(-\tfrac12)\cdot(-\tfrac32)\right|=\tfrac38$.
+(Since $f'''\equiv6$ is constant, this is actually the exact error.)
+\end{solution}
+
+\begin{solution}{5. Answer: $0.001=10^{-3}$}
+Rounding to three decimals: $\mathrm{fl}(0.2025)=0.203$, $\mathrm{fl}(0.0025)=0.003$,
+so $\mathrm{fl}(x)+\mathrm{fl}(y)=0.206$. Exact: $x+y=0.2050$.
+\[ \text{Abs.\ error}=|0.206-0.205|=0.001=10^{-3}. \]
+\end{solution}
+
+\begin{solution}{6. Answer: $p_2=\tfrac43\approx1.33$, error $\approx0.08$}
+$f(2)=2$, $f(1)=-1$.
+\[
+p_2=p_1-f(p_1)\frac{p_1-p_0}{f(p_1)-f(p_0)}=1-(-1)\cdot\frac{1-2}{-1-2}=1+\frac13=\frac43\approx1.3333.
+\]
+Absolute error $=|1.41-1.3333|\approx0.0767\approx0.08$
+(with $\sqrt2=1.41421$: $0.0809$).
+\end{solution}
+
+\begin{solution}{7. Answer: $a=11,\ b=19,\ c=9,\ d=-11$}
+$S_0'(x)=4+12(x-1)+3(x-1)^2$, $S_0''(x)=12+6(x-1)$.
+\[
+a=S_0(2)=4+6+1=11,\quad b=S_0'(2)=4+12+3=19,\quad 2c=S_0''(2)=18\Rightarrow c=9.
+\]
+Clamped: $S_1'(3)=f'(3)=f'(1)=S_0'(1)=4$:\quad $19+2(9)+3d=4\Rightarrow d=-11$.
+\final{a=11,\ b=19,\ c=9,\ d=-11}
+\end{solution}
+
+\end{document}

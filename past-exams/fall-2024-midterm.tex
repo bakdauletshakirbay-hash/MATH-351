@@ -1,0 +1,141 @@
+\input{../preamble}
+\fancyhead[L]{Math 351 1L Numerical Methods}
+\fancyhead[R]{Midterm Exam, Fall 2024 (11/10/24)}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Math 351 1L Numerical Methods}\\[2pt]
+  {\large Midterm Exam --- Fall 2024}\\[2pt]
+  Date: 11/10/24 \quad Time limit: 09:00 until 09:50 \quad Total: 80 points
+\end{center}
+
+\section*{Part 1: Multiple Choice questions}
+\emph{Directions:} Mark the correct choice and write only one choice in the provided space.
+
+\begin{enumerate}
+\item \pts{5} Let $\hat x$ be some approximation of $x$. Which of the following
+  statements is FALSE?
+  \begin{choices}
+    \item The relative error is always smaller than the absolute error.
+    \item The relative error can be smaller than the absolute error provided $x$ is large enough.
+    \item The relative error gives a better idea of the number of correct significant digits.
+    \item None
+  \end{choices}
+  \ans{}
+
+\item \pts{5} What is the binary equivalent of the decimal number 25?
+  \begin{inlinechoices}
+    \item 100110 \item 10011 \item 11001 \item 110010
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{5} The formula for the secant method used to find the square root of a
+  real number 2024 from the equation $x^2-2024=0$ is
+  \begin{choices}
+    \item $x_{k+1}=\dfrac{x_kx_{k-1}+2024}{x_k+x_{k-1}}$
+    \item $x_{k+1}=\dfrac{x_kx_{k-1}}{x_k+x_{k-1}}$
+    \item $x_{k+1}=\dfrac12\left(x_k+\dfrac{2024}{x_k}\right)$
+    \item $x_{k+1}=\dfrac{2x_k^2+x_kx_{k-1}-2024}{x_k+x_{k-1}}$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} Given the two points $[a,f(a)]$, $[b,f(b)]$, the linear Lagrange
+  polynomial $p(x)$ that passes through these two points is given by
+  \begin{choices}
+    \item $p(x)=\dfrac{x-b}{a-b}f(a)+\dfrac{x-a}{a-b}f(b)$
+    \item $p(x)=\dfrac{x}{b-a}f(a)+\dfrac{x}{b-a}f(b)$
+    \item $p(x)=f(a)+\dfrac{f(b)-f(a)}{b-a}(b-a)$
+    \item $p(x)=\dfrac{x-b}{a-b}f(a)+\dfrac{x-a}{b-a}f(b)$
+  \end{choices}
+  \ans{}
+\end{enumerate}
+
+\section*{Part 2: Problems}
+\emph{Directions:} Present your solutions in the space provided. Show all your work
+neatly and concisely and clearly indicate your final answer.
+
+\begin{enumerate}\setcounter{enumi}{4}
+\item \pts{20} We have $x=0.2024$ and $y=0.0026$. Use three-digit arithmetic to
+  approximate $x-y$ and find the absolute and relative errors using chopping.
+
+  \hfill Absolute Error $=\blank$\qquad Relative Error $=\blank$
+
+\item \pts{20} Determine iterative methods derived from the Newton method for
+  calculating $N^{1/3}$, where $N$ is a positive real number. Use these methods for
+  $N=18$ with $x_0=2$ to achieve results for $x_2$ (show at least two decimal places).
+
+  \hfill $x_2=\blank$
+
+\item \pts{20} A clamped cubic spline $s$ for a function is defined on $[1,3]$ by
+  \[
+  S(x)=\begin{cases}
+    S_0(x)=2(x-1)+6(x-1)^2-(x-1)^3, & \text{if } 1\le x<2,\\
+    S_1(x)=a+b(x-2)+c(x-2)^2+d(x-2)^3, & \text{if } 2\le x\le 3.
+  \end{cases}
+  \]
+  Given $f'(1)=f'(3)$, find $a$, $b$, $c$, and $d$.
+
+  \hfill $a=\blank\quad b=\blank\quad c=\blank\quad d=\blank$
+\end{enumerate}
+
+\newpage
+\section*{Solutions}
+
+\begin{solution}{1. Answer: A}
+Relative error $=\dfrac{|x-\hat x|}{|x|}$ is smaller than the absolute error only
+when $|x|>1$. For $|x|<1$ it is larger, so ``always smaller'' is false. (B and C
+are true.)
+\end{solution}
+
+\begin{solution}{2. Answer: C}
+$25=16+8+1=11001_2$.
+\end{solution}
+
+\begin{solution}{3. Answer: A}
+With $f(x)=x^2-2024$,
+\[
+x_{k+1}=x_k-\frac{f(x_k)(x_k-x_{k-1})}{f(x_k)-f(x_{k-1})}
+=x_k-\frac{(x_k^2-2024)(x_k-x_{k-1})}{x_k^2-x_{k-1}^2}
+=x_k-\frac{x_k^2-2024}{x_k+x_{k-1}}
+=\frac{x_kx_{k-1}+2024}{x_k+x_{k-1}}.
+\]
+(C is Newton's method, not the secant method.)
+\end{solution}
+
+\begin{solution}{4. Answer: D}
+$L_0(x)=\dfrac{x-b}{a-b}$ (equals 1 at $a$, 0 at $b$) and
+$L_1(x)=\dfrac{x-a}{b-a}$ (equals 0 at $a$, 1 at $b$).
+\end{solution}
+
+\begin{solution}{5. Answers: $2\times10^{-4}$, $\approx1.001\times10^{-3}$}
+Chopping to three decimals: $\mathrm{fl}(x)=0.202$, $\mathrm{fl}(y)=0.002$,
+$\mathrm{fl}(\mathrm{fl}(x)-\mathrm{fl}(y))=0.200$. Exact: $x-y=0.1998$.
+\[
+\text{Abs.\ error}=|0.200-0.1998|=0.0002=2\times10^{-4},\qquad
+\text{Rel.\ error}=\frac{0.0002}{0.1998}\approx1.001\times10^{-3}.
+\]
+\end{solution}
+
+\begin{solution}{6. Answer: $x_2\approx 2.6363$}
+Take $f(x)=x^3-N$, $f'(x)=3x^2$:
+\[
+x_{n+1}=x_n-\frac{x_n^3-N}{3x_n^2}=\frac{2x_n^3+N}{3x_n^2}.
+\]
+$N=18$, $x_0=2$:\quad
+$x_1=\dfrac{16+18}{12}=\dfrac{34}{12}\approx2.8333$,\quad
+$x_2=\dfrac{2(2.8333)^3+18}{3(2.8333)^2}=\dfrac{63.4907}{24.0833}\approx2.6363$.
+\final{x_2\approx2.64}
+($\sqrt[3]{18}=2.6207$.)
+\end{solution}
+
+\begin{solution}{7. Answer: $a=7,\ b=11,\ c=3,\ d=-5$}
+$S_0'(x)=2+12(x-1)-3(x-1)^2$, $S_0''(x)=12-6(x-1)$.
+\begin{align*}
+a&=S_0(2)=2+6-1=7, & b&=S_0'(2)=2+12-3=11, & 2c&=S_0''(2)=6\Rightarrow c=3,
+\end{align*}
+Clamped: $S_1'(3)=f'(3)=f'(1)=S_0'(1)=2$:\quad $b+2c+3d=2\Rightarrow 11+6+3d=2\Rightarrow d=-5$.
+\final{a=7,\ b=11,\ c=3,\ d=-5}
+\end{solution}
+
+\end{document}

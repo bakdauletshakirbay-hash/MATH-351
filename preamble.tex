@@ -1,0 +1,36 @@
+% Shared preamble for all MATH 351 documents
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% Multiple-choice options: \begin{choices} \item ... \end{choices}
+\newlist{choices}{enumerate}{1}
+\setlist[choices]{label=\Alph*.,leftmargin=2.2em,itemsep=1pt,topsep=3pt}
+% Inline options on one line
+\newlist{inlinechoices}{enumerate*}{1}
+\setlist[inlinechoices]{label=\Alph*.,itemjoin=\qquad}
+
+\newcommand{\pts}[1]{\textbf{(#1 points)}\ }
+\newcommand{\ans}[1]{\par\hfill\textbf{Answer:} \underline{\makebox[2.5em]{#1}}}
+\newcommand{\blank}{\underline{\hspace{2.5cm}}}
+\newcommand{\correct}{\textcolor{green!50!black}{\ensuremath{\checkmark}}}
+\newcommand{\wrong}{\textcolor{red!75!black}{\ensuremath{\times}}}
+\newcommand{\note}[1]{\par\textcolor{blue!50!black}{\small\emph{Note:} #1}}
+\newcommand{\yours}[1]{\par\textcolor{gray!30!black}{\small\emph{Your answer on the paper:} #1}}
+\newcommand{\final}[1]{\par\smallskip\fbox{\ensuremath{\displaystyle #1}}}
+
+\newenvironment{solution}[1]{\par\medskip\textbf{#1}\par}{\par}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}

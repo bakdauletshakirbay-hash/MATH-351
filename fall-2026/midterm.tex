@@ -1,0 +1,352 @@
+\input{../preamble}
+\fancyhead[L]{Math 351 1L/2L Numerical Methods with Applications}
+\fancyhead[R]{Midterm Exam, Fall 2026 (2/10/26)}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Math 351 1L/2L Numerical Methods with Applications}\\[2pt]
+  {\large Midterm Exam --- Fall 2026}\\[2pt]
+  October 2, 2026 \quad Time limit: 18:00 to 19:30
+\end{center}
+
+\begin{center}
+\begin{tabular}{c|cccccccccc|c}
+\toprule
+Problem & 1&2&3&4&5&6&7&8&9&10 & Total\\
+Points  & 5&5&5&5&5&5&20&20&20&15 & 105\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[itemsep=0pt]
+  \item You may use any results from class, homework or the text, but you must cite
+        the result you are using. You must prove everything else.
+  \item Present your solutions in the space provided. \emph{Show all your work}
+        neatly and \emph{clearly indicate your final answer}.
+  \item You may use a calculator. You may not use a cell phone or computer.
+\end{itemize}
+
+%======================================================================
+\section*{Part 1: Multiple Choice questions}
+%======================================================================
+\emph{Directions:} Mark the correct choice and write only one choice in the provided space.
+
+\begin{enumerate}
+\item \pts{5} The true value is $p=2.718282$, and an approximation is $p^*=2.72$.
+  What is the relative error?
+  \begin{choices}
+    \item $6.320\times10^{-5}$
+    \item $6.320\times10^{-3}$
+    \item $6.320\times10^{-4}$
+    \item $6.318\times10^{-4}$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} In floating-point arithmetic, suppose
+  \[ \mathrm{fl}(x)=x(1+\delta),\qquad |\delta|\le\varepsilon. \]
+  What does $\delta$ represent?
+  \begin{choices}
+    \item The truncation error of a numerical method
+    \item The relative error introduced by floating-point representation
+    \item The condition number of the problem
+    \item The absolute error in $x$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} Let $P_2(x)$ be the quadratic interpolating polynomial for
+  \[ f(x)=\ln(1+x) \]
+  using the nodes $x_0=0$, $x_1=1$, $x_2=2$. Using the Lagrange interpolation
+  error formula, find an upper bound for
+  \[ \left|f(1/2)-P_2(1/2)\right|. \]
+  \begin{inlinechoices}
+    \item $\frac14$ \item $\frac38$ \item $\frac1{16}$ \item $\frac18$
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{5} A student's calculated GPA is $3.7468$. Two systems store the GPA to
+  two decimal places:
+  \begin{itemize}[itemsep=0pt]
+    \item System I rounds the GPA.
+    \item System II chops the GPA after two decimal places.
+  \end{itemize}
+  What values are stored by Systems I and II, respectively?
+  \begin{choices}
+    \item 3.75, 3.74
+    \item 3.74, 3.75
+    \item 3.75, 3.75
+    \item 3.74, 3.74
+  \end{choices}
+  \ans{}
+
+\item \pts{5} Consider the fixed-point iteration
+  \[ x_{n+1}=\frac12\left(x_n+\frac{5}{x_n}\right), \]
+  which converges to $p=\sqrt5$. What is the order of convergence?
+  \begin{choices}
+    \item Cubic
+    \item Linear
+    \item Quadratic
+    \item The iteration does not converge locally
+  \end{choices}
+  \ans{}
+
+\item \pts{5} Suppose the secant method and the false position method start with
+  the same two points $x_0$ and $x_1$, where $f(x_0)f(x_1)<0$. Which statement is
+  correct?
+  \begin{choices}
+    \item Their first new approximations are the same, but the methods may use
+          different pairs of points in subsequent iterations.
+    \item They generate identical sequences of approximations.
+    \item After the first iteration, both methods always use the two most recent
+          approximations.
+    \item Their first new approximations must always be different.
+  \end{choices}
+  \ans{}
+\end{enumerate}
+
+%======================================================================
+\section*{Part 2: Problems}
+%======================================================================
+\emph{Directions:} Present your solutions in the space provided. \emph{Show all your
+work} neatly and concisely and \emph{clearly indicate your final answer.}
+
+\begin{enumerate}[resume]
+\setcounter{enumi}{6}
+\item \pts{20} Consider the following equally spaced data:
+  \[
+  \begin{array}{c|ccccc}
+    x & 0.0 & 0.2 & 0.4 & 0.6 & 0.8\\\hline
+    f(x) & 1.00000 & 1.22140 & 1.49182 & 1.82212 & 2.22554
+  \end{array}
+  \]
+  Use the Newton forward-difference formula to approximate $f(0.05)$. Construct the
+  required forward-difference table and report your final answer to five decimal
+  places.
+
+  \hfill $f(0.05)\approx\fbox{\phantom{0}}\,.\,\fbox{\phantom{00000}}$
+
+\item \pts{20} A clamped cubic spline $S$ is defined on $[1,4]$ by
+  \[
+  S(x)=\begin{cases}
+    S_0(x)=3(x-1)+2(x-1)^2-(x-1)^3, & 1\le x\le 2,\\[2pt]
+    S_1(x)=a+bx+cx^2+dx^3, & 2\le x\le 4.
+  \end{cases}
+  \]
+  Given that $f'(1)=f'(4)$, find the constants $a$, $b$, $c$, and $d$.
+
+  \hfill $a=\blank\quad b=\blank\quad c=\blank\quad d=\blank$
+
+\item \pts{20} Consider the function
+  \[ f(x)=x^3-3x+2. \]
+  \begin{enumerate}[label=(\alph*)]
+    \item Starting with $x_0=2$, perform three iterations of Newton's method and find
+      $x_1$, $x_2$, and $x_3$. Report your answers to five decimal places. Retain
+      unrounded intermediate values.
+
+      \hfill $x_1=\blank\quad x_2=\blank\quad x_3=\blank$
+    \item The iterates converge to $p=1$. Complete:
+      \[ f'(1)=\blank,\qquad f''(1)=\blank. \]
+      The multiplicity of $p=1$ is \blank.\\
+      Which condition required for the usual quadratic convergence of Newton's
+      method fails?
+    \item Let $e_n=x_n-1$. Evaluate the limit below, showing your reasoning:
+      \[ \lim_{n\to\infty}\frac{|e_{n+1}|}{|e_n|}=\blank. \]
+      The convergence is: \textbf{linear} / \textbf{quadratic} / \textbf{cubic}.
+      Circle one.
+  \end{enumerate}
+\end{enumerate}
+
+%======================================================================
+\section*{Part 3: Bonus Question (Attendance)}
+%======================================================================
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item \pts{15} The bisection method is used to approximate a root of a continuous
+  function on an interval $[a,b]$. Let $p_n$ denote the midpoint approximation after
+  $n$ bisections. The standard bisection error bound for $p_{10}$ is
+  \[ \frac{3}{1024}. \]
+  \begin{enumerate}[label=(\alph*)]
+    \item Determine the length of the initial interval $[a,b]$.
+
+      \hfill $b-a=\blank$
+    \item Starting from the same initial interval, determine the minimum number of
+      bisections required to guarantee an absolute error less than $10^{-4}$.
+
+      \hfill $n=\blank$
+  \end{enumerate}
+\end{enumerate}
+
+%######################################################################
+\newpage
+\section*{Solutions}
+%######################################################################
+
+\subsection*{Part 1}
+
+\begin{solution}{1. Answer: C ($6.320\times10^{-4}$)}
+\[
+\frac{|p-p^*|}{|p|}=\frac{|2.718282-2.72|}{2.718282}=\frac{0.001718}{2.718282}
+\approx 6.320\times10^{-4}.
+\]
+
+\yours{C \correct}
+\end{solution}
+
+\begin{solution}{2. Answer: B}
+$\delta=\dfrac{\mathrm{fl}(x)-x}{x}$ is the relative representation (round-off)
+error; $\varepsilon$ is the machine epsilon / unit round-off.
+\yours{B \correct}
+\end{solution}
+
+\begin{solution}{3. Answer: D ($1/8$)}
+\[
+f(x)-P_2(x)=\frac{f'''(\xi)}{3!}(x-0)(x-1)(x-2),\qquad
+f'''(x)=\frac{2}{(1+x)^3}\le 2 \text{ on } [0,2].
+\]
+\[
+\left|f(\tfrac12)-P_2(\tfrac12)\right|\le\frac{2}{6}\cdot
+\left|\tfrac12\cdot\left(-\tfrac12\right)\cdot\left(-\tfrac32\right)\right|
+=\frac13\cdot\frac38=\frac18.
+\]
+\yours{D \correct}
+\end{solution}
+
+\begin{solution}{4. Answer: A (3.75, 3.74)}
+Rounding $3.7468$: the third decimal is $6\ge5$, so $3.75$.
+Chopping: drop everything after two decimals, $3.74$.
+\yours{A \correct}
+\end{solution}
+
+\begin{solution}{5. Answer: C (Quadratic)}
+$g(x)=\tfrac12\left(x+\tfrac5x\right)$, so
+\[
+g'(x)=\tfrac12\left(1-\tfrac{5}{x^2}\right)\Rightarrow g'(\sqrt5)=0,\qquad
+g''(x)=\tfrac{5}{x^3}\Rightarrow g''(\sqrt5)=\tfrac{1}{\sqrt5}\ne0.
+\]
+When $g'(p)=0$ and $g''(p)\neq0$ the fixed-point iteration converges
+\emph{quadratically}. (This iteration is exactly Newton's method for $x^2-5=0$.)
+Numerically: $x_0=2$, $x_1=2.25$, $x_2=2.236111$, $x_3=2.236068$ --- the number of
+correct digits roughly doubles each step.
+\yours{B (Linear) \wrong}
+\end{solution}
+
+\begin{solution}{6. Answer: A}
+With $x_0,x_1$ the first new point of both methods is the $x$-intercept of the same
+secant line, so it is identical. Afterwards the secant method always uses the two
+most recent points, while false position keeps the pair that brackets the root,
+so the sequences can differ.
+\yours{A \correct}
+\end{solution}
+
+\subsection*{Part 2}
+
+\begin{solution}{7. Answer: $f(0.05)\approx 1.05126$}
+Forward-difference table ($h=0.2$):
+\[
+\begin{array}{c|c|c|c|c|c}
+x & f & \Delta f & \Delta^2 f & \Delta^3 f & \Delta^4 f\\\hline
+0.0 & \mathbf{1.00000} & & & &\\
+    &         & \mathbf{0.22140} & & &\\
+0.2 & 1.22140 & & \mathbf{0.04902} & &\\
+    &         & 0.27042 & & \mathbf{0.01086} &\\
+0.4 & 1.49182 & & 0.05988 & & \mathbf{0.00238}\\
+    &         & 0.33030 & & 0.01324 &\\
+0.6 & 1.82212 & & 0.07312 & &\\
+    &         & 0.40342 & & &\\
+0.8 & 2.22554 & & & &
+\end{array}
+\]
+With $s=\dfrac{x-x_0}{h}=\dfrac{0.05}{0.2}=0.25$:
+\[
+P_4(x)=f_0+s\Delta f_0+\frac{s(s-1)}{2!}\Delta^2f_0+\frac{s(s-1)(s-2)}{3!}\Delta^3f_0
++\frac{s(s-1)(s-2)(s-3)}{4!}\Delta^4f_0.
+\]
+The coefficients for $s=0.25$:
+\[
+\frac{s(s-1)}{2}=-0.09375,\quad
+\frac{s(s-1)(s-2)}{6}=0.0546875,\quad
+\frac{s(s-1)(s-2)(s-3)}{24}=-0.0375977.
+\]
+\begin{align*}
+P_4(0.05)&=1+0.25(0.22140)-0.09375(0.04902)+0.0546875(0.01086)-0.0375977(0.00238)\\
+&=1+0.055350-0.004596+0.000594-0.000089=1.051259.
+\end{align*}
+\final{f(0.05)\approx 1.05126}
+(The data are $e^x$; $e^{0.05}=1.051271$.)
+\yours{$1.05209$ \wrong. Your difference table is correct; the error is in evaluating
+the polynomial. Note the sign pattern: the $\Delta^2$ and $\Delta^4$ terms are
+\emph{negative} because $s-1<0$ and $s-3<0$ (with $0<s<1$).}
+\end{solution}
+
+\begin{solution}{8. Answer: $a=-10,\ b=11,\ c=-\tfrac52,\ d=\tfrac14$}
+Note $S_1$ is written in powers of $x$ (not $x-2$).
+\[
+S_0'(x)=3+4(x-1)-3(x-1)^2,\qquad S_0''(x)=4-6(x-1),
+\]
+\[
+S_1'(x)=b+2cx+3dx^2,\qquad S_1''(x)=2c+6dx.
+\]
+Conditions:
+\begin{align*}
+S_0(2)=S_1(2):&\quad 3+2-1=4=a+2b+4c+8d\\
+S_0'(2)=S_1'(2):&\quad 3+4-3=4=b+4c+12d\\
+S_0''(2)=S_1''(2):&\quad 4-6=-2=2c+12d\\
+\text{clamped } S_1'(4)=f'(4)=f'(1)=S_0'(1)=3:&\quad 3=b+8c+48d
+\end{align*}
+Subtract the 2nd from the 4th: $4c+36d=-1$. Twice the 3rd: $4c+24d=-4$.
+Subtract: $12d=3\Rightarrow d=\tfrac14$. Then $2c=-2-12d=-5\Rightarrow c=-\tfrac52$.
+Then $b=4-4c-12d=4+10-3=11$, and $a=4-2b-4c-8d=4-22+10-2=-10$.
+\final{a=-10,\quad b=11,\quad c=-\tfrac52,\quad d=\tfrac14}
+Check: $S_1'(4)=11-20+12=3$ \correct.
+\yours{$a=-17,\ b=11,\ c=\tfrac18,\ d=-\tfrac3{16}$ \wrong. Your four equations are
+correct; the slip is in the elimination ($4c+36d=-1$ and $2c+12d=-2$ do not give
+$40c=5$).}
+\end{solution}
+
+\begin{solution}{9. Answers: (a) $1.55556,\ 1.29791,\ 1.15539$; (b) $0,\ 6,\ 2$; (c) $\tfrac12$, linear}
+(a) $f'(x)=3x^2-3$, $x_{n+1}=x_n-\dfrac{x_n^3-3x_n+2}{3x_n^2-3}$.
+\begin{align*}
+x_1&=2-\tfrac{4}{9}=\tfrac{14}{9}\approx1.555556,\\
+x_2&=1.555556-\tfrac{1.097394}{4.259259}\approx1.297907,\\
+x_3&=1.297907-\tfrac{0.292684}{2.053685}\approx1.155390.
+\end{align*}
+\final{x_1=1.55556,\quad x_2=1.29791,\quad x_3=1.15539}
+
+(b) $f'(x)=3x^2-3\Rightarrow f'(1)=0$;\quad $f''(x)=6x\Rightarrow f''(1)=6\ne0$.\\
+Since $f(1)=f'(1)=0\ne f''(1)$, $p=1$ is a root of multiplicity $2$; indeed
+$f(x)=(x-1)^2(x+2)$.\\
+The condition that fails is $f'(p)\neq0$ (the root must be \emph{simple}).
+
+(c) Write $x=1+e$. Then $f(x)=e^2(e+3)$ and $f'(x)=3(x-1)(x+1)=3e(e+2)$, so
+\[
+e_{n+1}=e_n-\frac{e_n^2(e_n+3)}{3e_n(e_n+2)}=e_n\cdot\frac{2e_n+3}{3(e_n+2)}
+\quad\Longrightarrow\quad
+\lim_{n\to\infty}\frac{|e_{n+1}|}{|e_n|}=\frac{3}{6}=\frac12.
+\]
+In general Newton's method at a root of multiplicity $m$ has
+$e_{n+1}/e_n\to 1-\tfrac1m$, here $1-\tfrac12=\tfrac12$.
+Numerically: $e_2/e_1=0.536$, $e_3/e_2=0.522\to0.5$.
+\final{\lim\frac{|e_{n+1}|}{|e_n|}=\tfrac12,\ \text{linear}}
+\yours{(a) $1.55556,\ 1.29791,\ 1.15539$ \correct; (b) $0,\ 6,\ 2$ \correct;
+(c) limit $=1$ \wrong\ (should be $\tfrac12$; a limit of $1$ would be
+\emph{sub}linear), linear \correct.}
+\end{solution}
+
+\subsection*{Part 3 (Bonus)}
+
+\begin{solution}{10. Answers: (a) $b-a=3$; (b) $n=15$}
+(a) The standard bound (Burden \& Faires, Thm.~2.1) is
+$|p_n-p|\le\dfrac{b-a}{2^n}$. So
+\[
+\frac{b-a}{2^{10}}=\frac{3}{1024}\Longrightarrow b-a=3.
+\]
+(b) Need $\dfrac{3}{2^n}<10^{-4}\iff 2^n>30000\iff n>\log_2 30000\approx14.87$.
+Since $2^{14}=16384$ and $2^{15}=32768$:
+\final{b-a=3,\qquad n=15}
+(If your class uses the bound $\tfrac{b-a}{2^{n+1}}$, then $b-a=6$ and
+$6/2^{n+1}<10^{-4}$ again gives $n=15$.)
+\yours{(a) $3/512$ \wrong; (b) $n=4$ \wrong\ --- the bisection bound halves the
+interval each step, so the base is $2$, not $e$: $2^n$, not $e^{n+1}$.}
+\end{solution}
+
+\end{document}

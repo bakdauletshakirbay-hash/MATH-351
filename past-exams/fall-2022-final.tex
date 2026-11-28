@@ -1,0 +1,300 @@
+\input{../preamble}
+\fancyhead[L]{MATH-351-1L Numerical Methods with Applications}
+\fancyhead[R]{Final Exam, Fall 2022 (December 6, 2022)}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries MATH-351-1L Numerical Methods with Applications}\\[2pt]
+  {\large Final Exam --- Fall 2022}\\[2pt]
+  December 6, 2022
+\end{center}
+
+\section*{Part 1: Multiple Choice questions (3 points each)}
+\emph{Directions:} Mark the correct choice and write only one choice in the provided space.
+
+\begin{enumerate}
+\item Let $\hat y$ be some approximation of $y$. Which of the following error
+  definitions is correct?
+  \begin{choices}
+    \item absolute error $=|y-\hat y|$, relative error $=\dfrac{|y-\hat y|}{|y|}$
+    \item absolute error $=\dfrac{|y-\hat y|}{|y|}$, relative error $=|y-\hat y|$
+    \item absolute error $=\dfrac{|y-\hat y|}{|y|}$, $y\ne0$, relative error $=|y-\hat y|$
+    \item absolute error $=|y-\hat y|$, relative error $=\dfrac{|y-\hat y|}{|y|}$, $y\neq0$
+  \end{choices}
+  \ans{}
+
+\item Assuming that the following fixed point iteration converges
+  \[ x_{k+1}=\frac12\left(x_k+\frac{2022}{x_k}\right), \]
+  to which fixed point will it converge?
+  \begin{inlinechoices}
+    \item $\sqrt{2022}$ \item $\sqrt{1011}$ \item $\sqrt{2022}/2$ \item $\sqrt{2023}$
+  \end{inlinechoices}
+  \ans{}
+
+\item Which of the following statements is TRUE?
+  \begin{enumerate}[label=\Roman*,leftmargin=3em,itemsep=0pt]
+    \item Newton's method may converge linearly
+    \item Newton's method may converge quadratically
+    \item Newton's method may not converge at all
+  \end{enumerate}
+  \begin{inlinechoices}
+    \item none is true \item I and II only \item II and III only \item I, II, and III
+  \end{inlinechoices}
+  \ans{}
+
+\item Consider the population growth model $\dfrac{dN}{dt}=aN\left(1-\dfrac NK\right)$,
+  where $N(t)$ is population as a function of time, $a$ is the growth rate, and $K$ is
+  the maximum sustainable population. If you were to approximate the solution using
+  Euler's method with time step $h$, what is the difference equation you would use?
+  \begin{choices}
+    \item $N_{j+1}=hN_j+haN_j\left(1-\frac{N_j}{K}\right)$
+    \item $N_{j+1}=N_j+haN_j\left(1-\frac{N_j}{K}\right)$
+    \item $N_{j+1}=aN_j+haN_j\left(1-\frac{N_j}{K}\right)$
+    \item $N_{j+1}=aN_j-\frac hKN_j^2$
+  \end{choices}
+  \ans{}
+
+\item Which second-order ODE is equivalent to this first-order system?
+  \[ x'=y,\qquad y'=-2x+y \]
+  \begin{choices}
+    \item $y''+2y'-y=0$
+    \item $y''-y'+2y=0$
+    \item $y''-2y'-y=0$
+    \item $y''+2y'+2y=0$
+  \end{choices}
+  \ans{}
+
+\item Fill in the blank: The truncation error terms in a difference approximation
+  $G(h)$ for the first derivative of a function can be written as
+  $f'(x)=G(h)+a_1h+a_2h^2+a_3h^3+\dots$ Then one step of extrapolation can be used to
+  write $f'(x)=2G\!\left(\frac h2\right)-G(h)+O(h^2)$. Applying one more extrapolation
+  step yields the next higher order formula $f'(x)=\blank+O(h^3)$.
+  \begin{choices}
+    \item $\dfrac{4G(\frac h2)-G(h)}{3}$
+    \item $\dfrac{8G(\frac h4)-G(\frac h2)}{3}$
+    \item $\dfrac{8G(\frac h2)-G(h)}{3}$
+    \item $\dfrac{8G(\frac h4)-6G(\frac h2)+G(h)}{3}$
+  \end{choices}
+  \ans{}
+
+\item Consider the IVP
+  \[ \frac{dy}{dt}-y^2-t=0,\qquad y(0)=1. \]
+  Using Euler's method with time step $h=1$, what is the approximate value for $y(2)$?
+  \begin{inlinechoices}
+    \item 1 \item 2 \item 7 \item 9
+  \end{inlinechoices}
+  \ans{}
+
+\item The integral $f(x)=\int_0^xe^{-t^2}dt$ can also be written as an ODE,
+  $\frac{df}{dx}=e^{-x^2}$. With this in mind, consider two methods for estimating the
+  value $f(1)$:
+  \begin{itemize}[itemsep=0pt]
+    \item Apply Simpson's rule to approximate the integral $\int_0^1e^{-x^2}dx$.
+    \item Use the RK4 method to solve $\frac{df}{dx}=e^{-x^2}$ on the interval $[0,1]$
+          using initial condition $f(0)=0$.
+  \end{itemize}
+  Discretize both problems at the same points $x_i=ih$ for $i=0,1,\dots,N$, with grid
+  spacing $h=\frac1N$. Which of the statements below regarding the accuracy and
+  efficiency of the methods is TRUE?
+  \begin{choices}
+    \item Both methods have the same accuracy, but Simpson's rule is less expensive.
+    \item RK4 is more accurate and less expensive.
+    \item Both methods have the same accuracy and cost.
+    \item Simpson's rule is more accurate and less expensive.
+  \end{choices}
+  \ans{}
+\end{enumerate}
+
+\section*{Part 2: Problems}
+\emph{Directions:} Present your solutions in the space provided. Show all your work
+neatly and concisely and clearly indicate your final answer.
+
+\begin{enumerate}\setcounter{enumi}{8}
+\item \textbf{[6]} A natural cubic spline $s$ for a function is defined on $[1,2]$
+  (\emph{sic}; the pieces cover $[0,2]$) by
+  \[
+  S(x)=\begin{cases}
+    S_0(x)=a+bx+cx^3, & \text{if } 0\le x<1,\\
+    S_1(x)=2-(x-1)-3(x-1)^2+(x-1)^3, & \text{if } 1\le x\le2.
+  \end{cases}
+  \]
+  Find $a$, $b$ and $c$.
+
+  \hfill $a=\blank\quad b=\blank\quad c=\blank$
+
+\item \textbf{[6]} The table below lists the distance $s(t)$ that a runner along a
+  straight road in time $t$:
+  \[
+  \begin{array}{l|ccccc}
+    \text{Time, } t \text{ (seconds)} & 0 & 0.5 & 1 & 1.5 & 2.0\\\hline
+    \text{Distance, } s \text{ (m)} & 0 & 3.65 & 6.8 & 9.90 & 12.15
+  \end{array}
+  \]
+  Using the forward, backward and centered difference approximations, what is the best
+  estimate you can find for the velocity $v=\frac{ds}{dt}$ of the runner at $t=1.5$
+  seconds? Find the runner's acceleration $a=\frac{d^2s}{dt^2}$ at $t=1.5$ seconds
+  using the second derivative midpoint formula (i.e.\ centered method).
+
+  \hfill best $v=\blank$ m/s\qquad $a=\blank$ m/s$^2$
+
+\item \textbf{[10]} One way to calculate $\pi$ is to use the identity
+  $\tan^{-1}(1)=\frac\pi4$. Numerical quadrature can be applied to evaluate
+  \[ \tan^{-1}(1)=\int_0^1\frac{1}{1+x^2}\,dx. \]
+  \begin{enumerate}[label=(\alph*)]
+    \item Use the composite Simpson's rule (with $n=4$) to approximate
+      $\pi=4\int_0^1\frac{1}{1+x^2}\,dx$.
+    \item Give a theoretical upper bound on the absolute error in your answer to (a).
+      You may use the fact that $|f^{(4)}(x)|\le24$ on $[0,1]$ for $f(x)=1/(1+x^2)$.
+    \item Give a lower bound on the value of $n$ (again, using Simpson's rule) needed to
+      calculate $\pi$ accurate to 16 decimal places.
+  \end{enumerate}
+
+\item \textbf{[12]} Consider the equation $x^3-x-1=0$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Prove that this equation has a solution $x^*$ in the interval $[1,2]$.
+    \item Explain why iteration of the fixed-point method $x_{n+1}=x_n^3-1$ does not
+      converge to $x^*$.
+    \item Use three iterations of the bisection method to approximate $x^*$ in the
+      interval $[1,2]$. Give an error bound for your answer.
+      \emph{(Crossed out on the paper: How many iterations would be required to obtain
+      a solution accurate to 6 decimal places?)}
+    \item Use three iterations of Newton's method to approximate $x^*$ with the initial
+      value $p_0=1.5$. Show $p_3$ in 6 decimal places.
+  \end{enumerate}
+
+\item \textbf{[10]} The quadrature formula
+  \[ \int_0^1f(x)\,dx=w_0f(0)+w_1f'(x_2) \]
+  is exact for all polynomials of degree less than or equal to two.
+  \begin{enumerate}[label=(\alph*)]
+    \item Determine $w_0$, $w_1$, and $x_2$.
+    \item Use this quadrature rule from part (a) to approximate
+      $\displaystyle\int_0^1\frac{1}{x^2+e^x}\,dx$.
+  \end{enumerate}
+  \hfill $w_0=\blank\quad w_1=\blank\quad x_2=\blank$
+\end{enumerate}
+
+\medskip
+\textbf{List of formulas (given on the exam).}
+Simpson's rule error is $\frac{h^4}{180}(b-a)|f^{(4)}(\xi)|$; \ $e=2.7182\ldots$; \
+centered difference $h^2f''(x_0)=f_{-1}-2f_0+f_1$.
+
+\newpage
+\section*{Solutions}
+
+\begin{solution}{1. Answer: D}
+Absolute error $|y-\hat y|$; relative error $|y-\hat y|/|y|$, which requires $y\neq0$.
+(A is the same formula but omits the condition $y\ne0$.)
+\end{solution}
+
+\begin{solution}{2. Answer: A ($\sqrt{2022}$)}
+A fixed point satisfies $x=\tfrac12(x+2022/x)\iff x^2=2022$. (Newton's method for
+$x^2-2022=0$.)
+\end{solution}
+
+\begin{solution}{3. Answer: D (I, II, and III)}
+Quadratic at a simple root; linear at a multiple root (e.g.\ $f(x)=x^2$); may fail to
+converge (bad starting point, $f'=0$, cycling).
+\end{solution}
+
+\begin{solution}{4. Answer: B}
+Euler: $N_{j+1}=N_j+h\,f(t_j,N_j)=N_j+haN_j\left(1-\frac{N_j}{K}\right)$.
+\end{solution}
+
+\begin{solution}{5. Answer: B}
+$x''=y'=-2x+y=-2x+x'$, so $x''-x'+2x=0$. Renaming the unknown, $y''-y'+2y=0$.
+\end{solution}
+
+\begin{solution}{6. Answer: D}
+Let $G_1(h)=2G(h/2)-G(h)=f'(x)+\tfrac12a_2h^2+O(h^3)$ (sign aside, the $h^2$ term
+scales by $\tfrac14$ when $h\to h/2$). Eliminate it:
+\[
+\begin{aligned}
+f'(x)&=\frac{4G_1(h/2)-G_1(h)}{3}+O(h^3)
+=\frac{4[2G(h/4)-G(h/2)]-[2G(h/2)-G(h)]}{3}+O(h^3)\\
+&=\frac{8G(\frac h4)-6G(\frac h2)+G(h)}{3}+O(h^3).
+\end{aligned}
+\]
+\end{solution}
+
+\begin{solution}{7. Answer: C (7)}
+$y'=y^2+t$. \ $w_1=1+1\cdot(1^2+0)=2$, \ $w_2=2+1\cdot(2^2+1)=7$.
+\end{solution}
+
+\begin{solution}{8. Answer: A}
+For $f'=g(x)$, one RK4 step equals Simpson's rule on $[x_i,x_{i+1}]$ with the extra
+midpoint $x_i+h/2$ (since $k_2=k_3=g(x_i+h/2)$). Same $O(h^4)$ accuracy, but RK4
+needs more function evaluations, so Simpson's rule is cheaper.
+\end{solution}
+
+\begin{solution}{9. Answer: $a=1,\ b=2,\ c=-1$}
+$S_1(1)=2$, $S_1'(1)=-1$, $S_1''(1)=-6$.
+\[
+6c=-6\Rightarrow c=-1;\quad b+3c=-1\Rightarrow b=2;\quad a+b+c=2\Rightarrow a=1.
+\]
+Natural conditions check: $S_0''(0)=6c\cdot0=0$ and $S_1''(2)=-6+6=0$ \correct.
+\end{solution}
+
+\begin{solution}{10. Answer: $v\approx5.35$ m/s, $a\approx-3.4$ m/s$^2$}
+$h=0.5$:\quad forward $\dfrac{12.15-9.90}{0.5}=4.5$,\quad backward
+$\dfrac{9.90-6.8}{0.5}=6.2$,\quad centered $\dfrac{12.15-6.8}{1.0}=5.35$.\\
+Best: centered ($O(h^2)$ error versus $O(h)$).
+\[
+a\approx\frac{s(2)-2s(1.5)+s(1)}{h^2}=\frac{12.15-19.80+6.8}{0.25}=\frac{-0.85}{0.25}=-3.4\ \text{m/s}^2.
+\]
+\end{solution}
+
+\begin{solution}{11. Answers: (a) $3.141569$; (b) $\le2.08\times10^{-3}$; (c) $n\ge10164$}
+(a) $h=0.25$, $f(x)=1/(1+x^2)$: $f(0)=1$, $f(0.25)=0.941176$, $f(0.5)=0.8$,
+$f(0.75)=0.64$, $f(1)=0.5$.
+\[
+\int_0^1f\approx\frac{0.25}{3}\left[1+4(0.941176)+2(0.8)+4(0.64)+0.5\right]=0.785392,
+\qquad \pi\approx4(0.785392)=3.141569.
+\]
+(b) Error in the integral $\le\dfrac{h^4}{180}(b-a)\max|f^{(4)}|=\dfrac{(0.25)^4}{180}\cdot24
+\approx5.21\times10^{-4}$, so the error in $\pi$ is
+$\le4\times5.21\times10^{-4}\approx2.08\times10^{-3}$.
+(Actual error: $2.4\times10^{-5}$.)
+
+(c) Need $4\cdot\dfrac{24}{180}h^4\le\tfrac12\times10^{-16}$ with $h=1/n$:
+\[
+n^4\ge\frac{96}{180}\cdot2\times10^{16}\approx1.067\times10^{16}
+\Rightarrow n\ge10163,\ \text{and $n$ must be even} \Rightarrow n\ge 10164.
+\]
+(If ``accurate to 16 decimals'' is read as error $<10^{-16}$: $n\ge8546$.)
+\end{solution}
+
+\begin{solution}{12. Answers: (b) $|g'(x^*)|\approx5.26>1$; (c) $p_3=1.375$, bound $0.125$; (d) $p_3=1.324718$}
+(a) $f(x)=x^3-x-1$ is continuous, $f(1)=-1<0$, $f(2)=5>0$; by the Intermediate Value
+Theorem there is $x^*\in(1,2)$ with $f(x^*)=0$.
+
+(b) $g(x)=x^3-1$ has $g(x^*)=x^*$, but $g'(x)=3x^2\ge3$ on $[1,2]$, so
+$|g'(x^*)|=3(1.3247)^2\approx5.26>1$. The fixed point is repelling: errors are
+multiplied by about $5$ each step, so the iteration diverges from $x^*$.
+
+(c) $f(1.5)=0.875>0\Rightarrow[1,1.5]$;\ $f(1.25)=-0.296875<0\Rightarrow[1.25,1.5]$;\
+$f(1.375)=0.224609>0$.\\
+$p_3=1.375$, with $|p_3-x^*|\le\dfrac{2-1}{2^3}=0.125$.\\
+(Crossed-out part: $\tfrac{1}{2^n}<\tfrac12\times10^{-6}\Rightarrow n\ge21$;
+with $10^{-6}$, $n\ge20$.)
+
+(d) $p_{n+1}=p_n-\dfrac{p_n^3-p_n-1}{3p_n^2-1}$:
+\[
+p_1=1.5-\tfrac{0.875}{5.75}=1.347826,\quad
+p_2=1.325200,\quad
+p_3=1.324718.
+\]
+\end{solution}
+
+\begin{solution}{13. Answers: $w_0=1,\ w_1=\tfrac12,\ x_2=\tfrac13$; integral $\approx0.545797$}
+(a) $f=1$: $1=w_0$. \ $f=x$: $\tfrac12=w_1\cdot1$. \ $f=x^2$:
+$\tfrac13=w_1\cdot2x_2=x_2$.
+\[ \int_0^1f(x)\,dx\approx f(0)+\tfrac12f'(\tfrac13). \]
+(b) $f(x)=\dfrac{1}{x^2+e^x}$, $f'(x)=-\dfrac{2x+e^x}{(x^2+e^x)^2}$.
+$f(0)=1$; $e^{1/3}=1.395612$, so
+\[ f'(\tfrac13)=-\frac{0.666667+1.395612}{(0.111111+1.395612)^2}=-\frac{2.062279}{2.270215}=-0.908406. \]
+\[ \int_0^1\frac{dx}{x^2+e^x}\approx1+\tfrac12(-0.908406)=0.545797. \]
+(Exact value $\approx0.565752$.)
+\end{solution}
+
+\end{document}

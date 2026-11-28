@@ -1,0 +1,347 @@
+\input{../preamble}
+\fancyhead[L]{Math 351-1L Numerical Methods}
+\fancyhead[R]{Fall 2026 --- Quizzes 1--4}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Math 351-1L Numerical Methods --- Fall 2026}\\[2pt]
+  {\large Quizzes 1--4 (questions, then full solutions)}
+\end{center}
+
+\emph{Instructions (all quizzes):} For Questions 1--3, select one choice and write
+A, B, C or D in the answer space. For Question 4, show your work clearly and
+write the final answer in the designated boxes. Time limit: 20 minutes.
+
+%======================================================================
+\section*{Quiz 1 \hfill \normalsize 02/09/26}
+%======================================================================
+\begin{enumerate}
+\item \pts{2} What is the decimal equivalent of the binary number $11001_2$?
+  \begin{inlinechoices}
+    \item 23 \item 25 \item 27 \item 29
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{2} The exact value of a quantity is $12.50$, while its approximation is
+  $12.48$. What is the relative error?
+  \begin{inlinechoices}
+    \item 0.0016 \item 0.02 \item 0.016 \item 0.0025
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{2} Consider $f(x)=x^3-4x-1$. Which interval is suitable for applying
+  the Bisection Method to locate a root?
+  \begin{inlinechoices}
+    \item $[0,1]$ \item $[1,2]$ \item $[2,3]$ \item $[3,4]$
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{4} Use the fixed-point iteration
+  \[
+    p_{n+1}=\frac12\left(p_n+\frac{10}{p_n}\right),\qquad p_0=3.
+  \]
+  Compute $p_1$ and $p_2$. Report $p_2$ as your final answer, rounded to
+  \textbf{five decimal places}. Show your work clearly.
+
+  \hfill \textbf{Final Answer:} $p_2=\fbox{\phantom{0}}\,.\,\fbox{\phantom{00000}}$
+\end{enumerate}
+
+%======================================================================
+\section*{Quiz 2}
+%======================================================================
+\begin{enumerate}
+\item \pts{2} The False Position Method is applied on $[a,b]$, where $f(a)<0$ and
+  $f(b)>0$. The secant line produces $p_1$ with $f(p_1)<0$. Which interval should be
+  used for the next iteration?
+  \begin{choices}
+    \item $[a,p_1]$
+    \item $[p_1,b]$
+    \item $\left[a,\frac{a+b}{2}\right]$
+    \item The method must be restarted with two new points.
+  \end{choices}
+  \ans{}
+
+\item \pts{2} Let $E_k=|x_k-x^*|$ and suppose that, for all sufficiently large $k$,
+  \[
+    E_{k+1}\le \rho_k E_k,\qquad \rho_k=\left(\frac{1}{k+2}\right)^2 .
+  \]
+  Which statement(s) are TRUE?
+  \begin{enumerate}[label=\Roman*.,leftmargin=3em]
+    \item $\rho_k\to 0$ as $k\to\infty$.
+    \item The method is superlinearly convergent.
+    \item The method is quadratically convergent.
+  \end{enumerate}
+  \begin{inlinechoices}
+    \item I only \item I and II only \item II and III only \item I, II, and III
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{2} For $f(x)=x^3-5$, use the Secant Method with $x_0=1$ and $x_1=2$ to
+  compute $x_2$ and then find $x_3$. Report $x_3$ to five decimal places.
+  \begin{inlinechoices}
+    \item 1.57143 \item 1.66667 \item 1.68790 \item 1.70998
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{4} Consider the function
+  \[ f(x)=x^4-3x^2+x+4. \]
+  Starting with $x_0=1.5$, use Newton's method to approximate a local minimizer
+  of $f(x)$. Perform two iterations and find $x_2$. Report your final answer to
+  \textbf{five decimal places}.
+
+  \hfill \textbf{Final Answer:} $x_2=\fbox{\phantom{0}}\,.\,\fbox{\phantom{00000}}$
+\end{enumerate}
+
+%======================================================================
+\section*{Quiz 3 \hfill \normalsize 28/10/26}
+%======================================================================
+\begin{enumerate}
+\item \pts{2} A central-difference approximation of $f'(x)$ gives $D(h)=1.16$ and
+  $D(h/2)=1.04$. Assuming the error is $O(h^2)$, what is the Richardson-extrapolated
+  value?
+  \begin{inlinechoices}
+    \item 1.16 \item 1.04 \item 1.00 \item 0.96
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{2} Approximate $\displaystyle\int_{-1}^{1}x^4\,dx$ using the two-point
+  Gauss quadrature rule, with nodes $x_{1,2}=\pm 1/\sqrt3$ and weights $w_1=w_2=1$.
+  \begin{inlinechoices}
+    \item $\frac29$ \item $\frac25$ \item $\frac19$ \item $\frac13$
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{2} Which statement best describes adaptive quadrature?
+  \begin{choices}
+    \item It divides the interval into equal subintervals only.
+    \item It always uses fewer function evaluations than a uniform rule.
+    \item It integrates every polynomial exactly, regardless of degree.
+    \item It refines selected subintervals based on estimated local errors.
+  \end{choices}
+  \ans{}
+
+\item \pts{4} Consider the integral $\displaystyle I=\int_0^1 x^4\,dx$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute $T_0$ using the trapezoidal rule with one subinterval.
+    \item Compute $T_1$ using the composite trapezoidal rule with two equal subintervals.
+    \item Compute the first Romberg approximation $R_{1,1}=\dfrac{4T_1-T_0}{3}$.
+      Report your final answer to \textbf{five decimal places}.
+  \end{enumerate}
+  \hfill \textbf{Final Answer:} $R_{1,1}=\fbox{\phantom{0}}\,.\,\fbox{\phantom{00000}}$
+\end{enumerate}
+
+%======================================================================
+\section*{Quiz 4 \hfill \normalsize Nov 18, 2026}
+%======================================================================
+\begin{enumerate}
+\item \pts{2} Approximate the integral
+  $\displaystyle I=\int_0^2\!\!\int_0^1 (x^2+y)\,dy\,dx$ using the two-dimensional
+  midpoint rule with one subinterval in each coordinate direction.
+  \begin{inlinechoices}
+    \item 2.5 \item 4 \item 3 \item $\frac{11}{3}$
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{2} For $y'(t)=t+y(t)$, $y(0)=1$, apply two steps of forward Euler with
+  $h=0.1$. What is the approximation to $y(0.2)$?
+  \begin{inlinechoices}
+    \item 1.20 \item 1.22 \item 1.21 \item 1.23
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{2} A two-step Adams--Bashforth method is used to solve $y'=f(t,y)$, but
+  only the initial value $y_0$ is known. What is needed before its first two-step
+  update?
+  \begin{choices}
+    \item An approximation $y_1$ computed using a one-step method.
+    \item The exact solution value $y(T)$ at the final time.
+    \item Only a smaller step size; no other solution value is needed.
+    \item The unknown future value $y_2$.
+  \end{choices}
+  \ans{}
+
+\item \pts{4} Consider the initial value problem
+  \[ y'(t)=t-y(t),\qquad y(0)=1. \]
+  Apply one step of the classical fourth-order Runge--Kutta (RK4) method with
+  $h=0.2$ to approximate $y(0.2)$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the slopes $k_1,k_2,k_3,k_4$ without multiplying by $h$.
+    \item Compute $y_1$. Report the final answer to \textbf{five decimal places}.
+  \end{enumerate}
+  \hfill \textbf{Final RK4 Answer:} $y(0.2)\approx\fbox{\phantom{0}}\,.\,\fbox{\phantom{00000}}$
+\end{enumerate}
+
+%######################################################################
+\newpage
+\section*{Solutions}
+%######################################################################
+
+\subsection*{Quiz 1}
+
+\begin{solution}{1. Answer: B (25)}
+$11001_2 = 1\cdot2^4+1\cdot2^3+0\cdot2^2+0\cdot2^1+1\cdot2^0=16+8+1=25.$
+\yours{B \correct}
+\end{solution}
+
+\begin{solution}{2. Answer: A (0.0016)}
+$\displaystyle \text{rel.\ error}=\frac{|p-p^*|}{|p|}=\frac{|12.50-12.48|}{12.50}
+=\frac{0.02}{12.5}=0.0016.$
+(Option B, $0.02$, is the \emph{absolute} error.)
+\yours{A \correct}
+\end{solution}
+
+\begin{solution}{3. Answer: C ($[2,3]$)}
+Bisection needs a sign change, $f(a)f(b)<0$:
+\[
+f(0)=-1,\quad f(1)=-4,\quad f(2)=8-8-1=-1,\quad f(3)=27-12-1=14,\quad f(4)=47.
+\]
+Only $[2,3]$ has $f(2)<0<f(3)$.
+\yours{C \correct}
+\end{solution}
+
+\begin{solution}{4. Answer: $p_2 = 3.16228$}
+\[
+p_1=\tfrac12\left(3+\tfrac{10}{3}\right)=\tfrac{19}{6}\approx 3.16667,\qquad
+p_2=\tfrac12\left(\tfrac{19}{6}+\tfrac{60}{19}\right)=\tfrac{361+360}{228}
+=\tfrac{721}{228}\approx 3.162281.
+\]
+\final{p_2\approx 3.16228}
+(This is Newton's method for $\sqrt{10}=3.162278\ldots$)
+\yours{$3.16228$ \correct}
+\end{solution}
+
+\subsection*{Quiz 2}
+
+\begin{solution}{1. Answer: B ($[p_1,b]$)}
+False position keeps the bracket with a sign change. Since $f(p_1)<0$ and $f(b)>0$,
+the root lies in $[p_1,b]$ (i.e.\ $p_1$ replaces $a$).
+\yours{B \correct}
+\end{solution}
+
+\begin{solution}{2. Answer: B (I and II only)}
+I: $\rho_k=1/(k+2)^2\to0$ --- true.\\
+II: $E_{k+1}/E_k\le\rho_k\to0$, so $\lim E_{k+1}/E_k=0$, which is exactly the
+definition of \emph{superlinear} convergence --- true.\\
+III: Quadratic convergence needs $E_{k+1}\le C\,E_k^2$. The bound here involves
+$\rho_k$, which depends only on $k$, not on $E_k$, so nothing forces quadratic
+convergence (e.g.\ $E_k=\prod_{j<k}\rho_j$ satisfies the hypothesis but is not
+quadratic) --- not implied.
+\yours{A \wrong\ --- statement II also follows from I.}
+\end{solution}
+
+\begin{solution}{3. Answer: C (1.68790)}
+$f(1)=-4$, $f(2)=3$.
+\[
+x_2=x_1-f(x_1)\frac{x_1-x_0}{f(x_1)-f(x_0)}=2-3\cdot\frac{1}{7}=\frac{11}{7}\approx1.571429,
+\]
+$f(x_2)=(11/7)^3-5\approx-1.119534$.
+\[
+x_3=x_2-f(x_2)\frac{x_2-x_1}{f(x_2)-f(x_1)}
+=1.571429-(-1.119534)\frac{-0.428571}{-4.119534}\approx 1.68790.
+\]
+(Option A is $x_2$, a trap.)
+\yours{C \correct}
+\end{solution}
+
+\begin{solution}{4. Answer: $x_2 = 1.14428$}
+A local minimizer satisfies $f'(x)=0$, so apply Newton's method to $f'$:
+\[
+f'(x)=4x^3-6x+1,\qquad f''(x)=12x^2-6,\qquad
+x_{n+1}=x_n-\frac{f'(x_n)}{f''(x_n)}.
+\]
+$x_0=1.5$: $f'(1.5)=13.5-9+1=5.5$, $f''(1.5)=27-6=21$,
+\[x_1=1.5-\tfrac{5.5}{21}=\tfrac{26}{21}\approx1.238095.\]
+$f'(x_1)\approx 7.591317-7.428571+1=1.162745$, $f''(x_1)\approx 18.394558-6=12.394558$,
+\[x_2=1.238095-\tfrac{1.162745}{12.394558}\approx 1.144277.\]
+\final{x_2\approx 1.14428}
+Check: $f''(x_2)\approx 9.71>0$, so it is a minimizer.
+\yours{$2.69055$ \wrong\ --- the iteration $x_{n+1}=x_n-f(x_n)/f'(x_n)$ was used.
+That finds a \emph{root of $f$} (and $f>0$ near here, so it wanders off), not a
+minimizer. For optimization use $x_{n+1}=x_n-f'(x_n)/f''(x_n)$.}
+\end{solution}
+
+\subsection*{Quiz 3}
+
+\begin{solution}{1. Answer: C (1.00)}
+For an $O(h^2)$ error,
+\[
+D_{\text{extrap}}=D(h/2)+\frac{D(h/2)-D(h)}{2^2-1}
+=\frac{4D(h/2)-D(h)}{3}=\frac{4(1.04)-1.16}{3}=\frac{3.00}{3}=1.00.
+\]
+\yours{B \wrong\ --- 1.04 is just $D(h/2)$, before extrapolating.}
+\end{solution}
+
+\begin{solution}{2. Answer: A ($2/9$)}
+\[
+\int_{-1}^1x^4\,dx\approx\left(-\tfrac1{\sqrt3}\right)^4+\left(\tfrac1{\sqrt3}\right)^4
+=\tfrac19+\tfrac19=\tfrac29.
+\]
+(The exact value is $2/5$, option B; the 2-point Gauss rule is exact only up to
+degree 3, so it is \emph{not} exact for $x^4$.)
+\yours{D \wrong}
+\end{solution}
+
+\begin{solution}{3. Answer: D}
+Adaptive quadrature estimates the local error on each subinterval and subdivides
+only where the estimate exceeds the tolerance.
+\yours{D \correct}
+\end{solution}
+
+\begin{solution}{4. Answer: $R_{1,1}=0.20833$}
+(a) One subinterval, $h=1$:
+$T_0=\tfrac{1}{2}\,[f(0)+f(1)]=\tfrac12(0+1)=0.5$.
+
+(b) Two subintervals, $h=\tfrac12$, nodes $0,\tfrac12,1$:
+$T_1=\tfrac{1/2}{2}\left[f(0)+2f(\tfrac12)+f(1)\right]=\tfrac14\left[0+\tfrac{2}{16}+1\right]=\tfrac{9}{32}=0.28125$.
+
+(c) \[
+R_{1,1}=\frac{4T_1-T_0}{3}=\frac{1.125-0.5}{3}=\frac{5}{24}\approx0.208333.
+\]
+\final{R_{1,1}\approx 0.20833}
+(Exact $I=1/5=0.2$. $R_{1,1}$ equals Simpson's rule with $h=1/2$.)
+\yours{(a) used $h=\tfrac12$ (that is actually $T_1$, giving $0.28125$);
+(b) used three subintervals ($0,\tfrac13,\tfrac23,1$) with $h=\tfrac12$ in front
+\wrong. One subinterval means $h=b-a=1$ and only the endpoints; two subintervals
+means $h=\tfrac12$.}
+\end{solution}
+
+\subsection*{Quiz 4}
+
+\begin{solution}{1. Answer: C (3)}
+One subinterval in each direction: the midpoint is $(x,y)=(1,\tfrac12)$ and the
+area is $2\times1=2$:
+\[
+I\approx 2\cdot f(1,\tfrac12)=2\left(1+\tfrac12\right)=3.
+\]
+(Option D, $11/3$, is the \emph{exact} value $\int_0^2(x^2+\tfrac12)\,dx$ --- not
+what was asked.)
+\yours{D \wrong\ --- you computed the exact integral instead of the midpoint rule.}
+\end{solution}
+
+\begin{solution}{2. Answer: B (1.22)}
+$y_1=1+0.1(0+1)=1.1$,\quad $y_2=1.1+0.1(0.1+1.1)=1.22$.
+\yours{B \correct}
+\end{solution}
+
+\begin{solution}{3. Answer: A}
+AB2 uses $f(t_1,y_1)$ and $f(t_0,y_0)$, so a starting value $y_1$ must first be
+generated with a one-step method (Euler, RK2, RK4, \dots).
+\yours{A \correct}
+\end{solution}
+
+\begin{solution}{4. Answer: $y(0.2)\approx 0.83747$}
+$f(t,y)=t-y$, $t_0=0$, $y_0=1$, $h=0.2$.
+\begin{align*}
+k_1&=f(0,1)=-1,\\
+k_2&=f(0.1,\;1+0.1k_1)=f(0.1,\,0.9)=-0.8,\\
+k_3&=f(0.1,\;1+0.1k_2)=f(0.1,\,0.92)=-0.82,\\
+k_4&=f(0.2,\;1+0.2k_3)=f(0.2,\,0.836)=-0.636,\\
+y_1&=1+\tfrac{0.2}{6}\left(k_1+2k_2+2k_3+k_4\right)=1+\tfrac{0.2}{6}(-4.876)=0.8374667.
+\end{align*}
+\final{y(0.2)\approx 0.83747}
+(Exact: $y=t-1+2e^{-t}$, $y(0.2)=0.837462$.)
+\yours{$0.83747$ \correct}
+\end{solution}
+
+\end{document}

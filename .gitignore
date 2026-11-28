@@ -1,0 +1,10 @@
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+# compiled PDFs live in pdf/ (copied by build.sh)
+fall-2026/*.pdf
+past-exams/*.pdf
