@@ -1,0 +1,351 @@
+\input{../preamble}
+\fancyhead[L]{Math 351 Numerical Methods --- Predicted Final}
+\fancyhead[R]{Mock Final A (Fall 2026)}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Math 351 1L/2L Numerical Methods with Applications}\\[2pt]
+  {\large Mock Final Exam A --- Fall 2026 (prediction)}\\[2pt]
+  {\small Practice exam built from the patterns of the 2022 and 2025 finals and the Fall 2026 quizzes.\\
+  Not an official exam.}
+\end{center}
+
+\begin{center}
+\begin{tabular}{c|cccccccc|ccccc|c|c}
+\toprule
+Problem & 1&2&3&4&5&6&7&8 & 9&10&11&12&13 & 14 & Total\\
+Points  & 5&5&5&5&5&5&5&5 & 12&12&12&12&12 & 10 (bonus) & 100\,(+10)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[itemsep=0pt]
+  \item Suggested time limit: 120 minutes. You may use a calculator.
+  \item Show all your work neatly and clearly indicate your final answer.
+        Unless stated otherwise, report final answers to \textbf{five decimal places}.
+\end{itemize}
+
+\medskip
+\textbf{List of formulas (as given on past finals).}
+Simpson's rule error: $\frac{h^4}{180}(b-a)\,|f^{(4)}(\xi)|$. \quad
+Centered difference: $h^2f''(x_0)\approx f_{-1}-2f_0+f_1$.\quad $e=2.7182\ldots$
+
+%======================================================================
+\section*{Part 1: Multiple Choice questions}
+%======================================================================
+\emph{Directions:} Mark the correct choice and write only one choice in the provided space.
+
+\begin{enumerate}
+\item \pts{5} Consider the second-order differential equation
+  \[ y''+3y'-2y=\sin t. \]
+  Letting $x=y'$, which first-order system corresponds to this equation?
+  \begin{choices}
+    \item $y'=x$;\quad $x'=\sin t+3x-2y$
+    \item $x'=y$;\quad $y'=\sin t-3y+2x$
+    \item $y'=x$;\quad $x'=\sin t-3x+2y$
+    \item $y'=x$;\quad $x'=-3x+2y$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} Use one step of Euler's method with $h=0.1$ to approximate the solution
+  of the system
+  \[
+  \frac{dx}{dt}=x-3y,\qquad \frac{dy}{dt}=2x+y^2,\qquad x(0)=1,\ y(0)=2.
+  \]
+  Find approximate values for $x(0.1)$ and $y(0.1)$.
+  \begin{choices}
+    \item $x(0.1)=1.5,\ y(0.1)=2.6$
+    \item $x(0.1)=0.5,\ y(0.1)=2.6$
+    \item $x(0.1)=0.5,\ y(0.1)=2.4$
+    \item $x(0.1)=0.7,\ y(0.1)=2.6$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} The classical RK4 method is applied to an ODE whose right-hand side does
+  not depend on $y$, i.e.\ $y'=g(t)$. One RK4 step from $t_i$ to $t_i+h$ is then
+  equivalent to
+  \begin{choices}
+    \item the trapezoidal rule on $[t_i,t_i+h]$
+    \item the midpoint rule on $[t_i,t_i+h]$
+    \item Euler's method
+    \item Simpson's rule on $[t_i,t_i+h]$ (using the midpoint $t_i+h/2$)
+  \end{choices}
+  \ans{}
+
+\item \pts{5} What is the degree of precision of Simpson's rule
+  \[ \int_a^bf(x)\,dx\approx\frac{h}{3}\left[f(a)+4f\!\left(\frac{a+b}{2}\right)+f(b)\right]? \]
+  \begin{inlinechoices}
+    \item 1 \item 2 \item 3 \item 4
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{5} A forward-difference approximation $N(h)$ of $f'(x_0)$ has error $O(h)$.
+  It gives $N(0.2)=2.40$ and $N(0.1)=2.25$. What is the Richardson-extrapolated value?
+  \begin{inlinechoices}
+    \item 2.10 \item 2.20 \item 2.25 \item 2.325
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{5} Approximate $\displaystyle\int_0^2x^3\,dx$ with the two-point Gaussian
+  quadrature rule (nodes $\pm1/\sqrt3$, weights $1$ on $[-1,1]$).
+  \begin{inlinechoices}
+    \item 3.5 \item 4 \item 4.5 \item $\frac{16}{3}$
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{5} Which of the following methods for $y'=f(t,y)$ is \emph{implicit}?
+  \begin{choices}
+    \item $w_{i+1}=w_i+hf(t_i,w_i)$
+    \item $w_{i+1}=w_i+\frac h2\left[3f(t_i,w_i)-f(t_{i-1},w_{i-1})\right]$
+    \item Classical RK4
+    \item $w_{i+1}=w_i+\frac h2\left[f(t_i,w_i)+f(t_{i+1},w_{i+1})\right]$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} Use Newton's method to approximate a root of $x^3-2x-5=0$ with initial
+  guess $x_0=2$. Compute $x_1$.
+  \begin{inlinechoices}
+    \item $2.1$ \item $2.5$ \item $1.9$ \item $2.2$
+  \end{inlinechoices}
+  \ans{}
+\end{enumerate}
+
+%======================================================================
+\section*{Part 2: Problems}
+%======================================================================
+\emph{Directions:} Present your solutions in the space provided. Show all your work
+neatly and concisely and clearly indicate your final answer.
+
+\begin{enumerate}\setcounter{enumi}{8}
+\item \textbf{(12 points)} The table lists the distance $s(t)$ travelled by a car on a
+  straight road:
+  \[
+  \begin{array}{l|cccccc}
+    t\ \text{(s)} & 0 & 0.5 & 1.0 & 1.5 & 2.0 & 2.5\\\hline
+    s\ \text{(m)} & 0 & 1.275 & 3.200 & 5.925 & 9.600 & 14.375
+  \end{array}
+  \]
+  \begin{enumerate}[label=(\alph*)]
+    \item Using the forward, backward and centered (3-point) difference formulas with
+      $h=0.5$, estimate the velocity $v=\frac{ds}{dt}$ at $t=1.5$ s. Which estimate is
+      best, and why?
+    \item Estimate the acceleration $a=\frac{d^2s}{dt^2}$ at $t=1.5$ s using the
+      centered (midpoint) second-derivative formula.
+    \item Compute the centered-difference velocity at $t=1.5$ s with $h=1.0$, and use
+      Richardson extrapolation with the $h=0.5$ value from (a) to improve the estimate.
+  \end{enumerate}
+  \hfill $v_{\text{best}}=\blank\quad a=\blank\quad v_{\text{Richardson}}=\blank$
+
+\item \textbf{(12 points)} Construct the \emph{natural} cubic spline $S$ that
+  interpolates the data $(0,1)$, $(1,2)$, $(2,0)$. Write
+  \[
+  S(x)=\begin{cases}
+    S_0(x)=a_0+b_0x+c_0x^2+d_0x^3, & 0\le x\le1,\\
+    S_1(x)=a_1+b_1(x-1)+c_1(x-1)^2+d_1(x-1)^3, & 1\le x\le2,
+  \end{cases}
+  \]
+  find all coefficients, and evaluate $S(0.5)$.
+
+\item \textbf{(12 points)} The quadrature formula
+  \[ \int_0^2f(x)\,dx=w_0f(0)+w_1f(x_1) \]
+  is exact for all polynomials of degree less than or equal to two.
+  \begin{enumerate}[label=(\alph*)]
+    \item Determine $w_0$, $w_1$ and $x_1$.
+    \item What is the degree of precision of this formula? Justify.
+    \item Use the formula to approximate $\displaystyle\int_0^2\frac{1}{1+x}\,dx$ and
+      compute the absolute error (exact value $\ln3$).
+  \end{enumerate}
+  \hfill $w_0=\blank\quad w_1=\blank\quad x_1=\blank$
+
+\item \textbf{(12 points)} Consider the initial-value problem
+  \[ y'=y-t^2+1,\qquad 0\le t\le 0.4,\qquad y(0)=0.5, \]
+  whose exact solution is $y(t)=(t+1)^2-0.5e^t$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Use Euler's method with $h=0.2$ to approximate $y(0.2)$ and $y(0.4)$.
+    \item Use one step of the classical RK4 method with $h=0.2$ to approximate $y(0.2)$.
+      Give $k_1,k_2,k_3,k_4$ (without multiplying by $h$).
+    \item Compare the absolute errors at $t=0.2$ of Euler and RK4.
+  \end{enumerate}
+
+\item \textbf{(12 points)} Let $I=\displaystyle\int_1^3\frac1x\,dx=\ln3$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Approximate $I$ by the composite Simpson's rule with $n=4$.
+    \item Using $|f^{(4)}(x)|=24/x^5$, give a theoretical upper bound for the error in (a)
+      and compare it with the actual error.
+    \item Find the smallest (even) $n$ that guarantees an error less than $10^{-6}$ with
+      composite Simpson's rule.
+  \end{enumerate}
+\end{enumerate}
+
+%======================================================================
+\section*{Part 3: Bonus Question}
+%======================================================================
+\begin{enumerate}\setcounter{enumi}{13}
+\item \textbf{(10 points)} For the IVP of Problem 12 with $h=0.2$, take $w_0=0.5$ and
+  the RK4 value $w_1$ from Problem 12(b) as starting values. Use the two-step
+  Adams--Bashforth method
+  \[ w_{i+1}=w_i+\frac h2\left[3f(t_i,w_i)-f(t_{i-1},w_{i-1})\right] \]
+  to approximate $y(0.4)$. Why can AB2 not be used to compute $w_1$ itself?
+\end{enumerate}
+
+%######################################################################
+\newpage
+\section*{Solutions}
+%######################################################################
+
+\subsection*{Part 1}
+
+\begin{solution}{1. Answer: C}
+$y'=x$ and $x'=y''=\sin t-3y'+2y=\sin t-3x+2y$.
+\end{solution}
+
+\begin{solution}{2. Answer: B}
+At $t=0$: $x'=1-3(2)=-5$, $y'=2(1)+2^2=6$.
+$x(0.1)\approx1+0.1(-5)=0.5$, \ $y(0.1)\approx2+0.1(6)=2.6$.
+\end{solution}
+
+\begin{solution}{3. Answer: D}
+With $f(t,y)=g(t)$: $k_1=g(t_i)$, $k_2=k_3=g(t_i+\tfrac h2)$, $k_4=g(t_i+h)$, so
+\[
+w_{i+1}=w_i+\frac h6\left[g(t_i)+4g(t_i+\tfrac h2)+g(t_i+h)\right]
+=w_i+\int_{t_i}^{t_i+h}g\ \text{(by Simpson's rule)}.
+\]
+This is the idea behind the ``Simpson vs RK4'' question that appeared on
+\emph{both} the 2022 and 2025 finals.
+\end{solution}
+
+\begin{solution}{4. Answer: C}
+Simpson's rule is exact for $1,x,x^2$ and, by symmetry, also for $x^3$, but not for
+$x^4$. So the degree of precision is $3$.
+\end{solution}
+
+\begin{solution}{5. Answer: A (2.10)}
+For an $O(h)$ error the extrapolation is
+$N_2=N(h/2)+\dfrac{N(h/2)-N(h)}{2-1}=2N(0.1)-N(0.2)=4.50-2.40=2.10$.
+(B, 2.20, is the trap: that is the $O(h^2)$ formula $\frac{4N(h/2)-N(h)}{3}$.)
+\end{solution}
+
+\begin{solution}{6. Answer: B (4)}
+Substitute $x=t+1$ (so $dx=dt$):
+$\int_0^2x^3dx=\int_{-1}^1(t+1)^3dt\approx(1-\tfrac1{\sqrt3})^3+(1+\tfrac1{\sqrt3})^3
+=2+6\cdot\tfrac13=4$.
+This is exact, because the 2-point Gauss rule has degree of precision $3$.
+\end{solution}
+
+\begin{solution}{7. Answer: D}
+The trapezoidal method has the unknown $w_{i+1}$ on both sides, so each step requires
+solving an equation. A, B and C are explicit.
+\end{solution}
+
+\begin{solution}{8. Answer: A (2.1)}
+$f(2)=8-4-5=-1$, $f'(x)=3x^2-2$, $f'(2)=10$, so $x_1=2-\frac{-1}{10}=2.1$.
+\end{solution}
+
+\subsection*{Part 2}
+
+\begin{solution}{9. Answers: $v\approx6.40$ m/s (centered), $a\approx3.80$ m/s$^2$, $v_{\rm R}=6.35$ m/s}
+(a) $h=0.5$:
+\begin{align*}
+\text{forward:}&\quad \frac{s(2.0)-s(1.5)}{0.5}=\frac{9.600-5.925}{0.5}=7.35,\\
+\text{backward:}&\quad \frac{s(1.5)-s(1.0)}{0.5}=\frac{5.925-3.200}{0.5}=5.45,\\
+\text{centered:}&\quad \frac{s(2.0)-s(1.0)}{2(0.5)}=\frac{9.600-3.200}{1.0}=6.40.
+\end{align*}
+The centered estimate is best: its truncation error is $O(h^2)$, while the one-sided
+formulas are only $O(h)$.
+
+(b) $a\approx\dfrac{s(2.0)-2s(1.5)+s(1.0)}{h^2}=\dfrac{9.600-11.850+3.200}{0.25}
+=\dfrac{0.95}{0.25}=3.80$ m/s$^2$.
+
+(c) With $h=1.0$: $N(1.0)=\dfrac{s(2.5)-s(0.5)}{2}=\dfrac{14.375-1.275}{2}=6.55$.
+The centered error is $O(h^2)$, so
+\[
+v\approx N(0.5)+\frac{N(0.5)-N(1.0)}{3}=6.40+\frac{6.40-6.55}{3}=6.35\ \text{m/s}.
+\]
+(The data come from $s=0.2t^3+t^2+2t$, with $s'(1.5)=6.35$ and $s''(1.5)=3.8$, so
+both the extrapolated velocity and the acceleration are exact here.)
+\end{solution}
+
+\begin{solution}{10. Answer: $S_0=1+1.75x-0.75x^3$, \ $S_1=2-0.5(x-1)-2.25(x-1)^2+0.75(x-1)^3$, \ $S(0.5)=1.78125$}
+$h_0=h_1=1$, $a_0=1$, $a_1=2$, $a_2=0$. The natural conditions give $c_0=c_2=0$.
+The interior equation is
+\[
+h_0c_0+2(h_0+h_1)c_1+h_1c_2=\frac{3}{h_1}(a_2-a_1)-\frac3{h_0}(a_1-a_0)
+\ \Longrightarrow\ 4c_1=3(-2)-3(1)=-9\ \Longrightarrow\ c_1=-2.25.
+\]
+Then, using $b_j=\dfrac{a_{j+1}-a_j}{h_j}-\dfrac{h_j(2c_j+c_{j+1})}{3}$ and
+$d_j=\dfrac{c_{j+1}-c_j}{3h_j}$:
+\begin{align*}
+b_0&=1-\tfrac{0+(-2.25)}{3}=1.75, & d_0&=\tfrac{-2.25-0}{3}=-0.75,\\
+b_1&=-2-\tfrac{2(-2.25)+0}{3}=-0.5, & d_1&=\tfrac{0-(-2.25)}{3}=0.75.
+\end{align*}
+\final{S_0(x)=1+1.75x-0.75x^3}
+\final{S_1(x)=2-0.5(x-1)-2.25(x-1)^2+0.75(x-1)^3}
+Checks: $S_0(1)=2$, $S_0'(1)=1.75-2.25=-0.5=b_1$, $S_0''(1)=-4.5=2c_1$,
+$S_1(2)=2-0.5-2.25+0.75=0$, $S_1''(2)=-4.5+4.5=0$ \correct.\\
+$S(0.5)=1+0.875-0.09375=1.78125$.
+\end{solution}
+
+\begin{solution}{11. Answers: $w_0=\tfrac12,\ w_1=\tfrac32,\ x_1=\tfrac43$; degree 2; $\approx1.14286$, error $0.04424$}
+(a) Require exactness for $1,x,x^2$:
+\begin{align*}
+f=1:&\quad w_0+w_1=2,\\
+f=x:&\quad w_1x_1=2,\\
+f=x^2:&\quad w_1x_1^2=\tfrac83.
+\end{align*}
+Dividing the third equation by the second gives $x_1=\tfrac43$. Then $w_1=\tfrac{2}{4/3}=\tfrac32$
+and $w_0=\tfrac12$.
+
+(b) Test $f=x^3$: exact $\int_0^2x^3dx=4$, but the rule gives
+$\tfrac32\left(\tfrac43\right)^3=\tfrac{32}{9}\approx3.556\neq4$. So the degree of
+precision is exactly $2$.
+
+(c) $\int_0^2\frac{dx}{1+x}\approx\tfrac12\cdot1+\tfrac32\cdot\frac{1}{1+4/3}
+=0.5+\tfrac32\cdot\tfrac37=\tfrac{8}{7}\approx1.14286$.
+Error $=|1.142857-1.098612|\approx0.04424$.
+\end{solution}
+
+\begin{solution}{12. Answers: Euler $0.8,\ 1.152$; RK4 $0.82929$}
+(a) $f(t,y)=y-t^2+1$.
+$w_1=0.5+0.2(0.5-0+1)=0.8$, \quad $w_2=0.8+0.2(0.8-0.04+1)=1.152$.
+
+(b) \begin{align*}
+k_1&=f(0,\,0.5)=1.5,\\
+k_2&=f(0.1,\,0.5+0.1(1.5))=f(0.1,\,0.65)=0.65-0.01+1=1.64,\\
+k_3&=f(0.1,\,0.5+0.1(1.64))=f(0.1,\,0.664)=1.654,\\
+k_4&=f(0.2,\,0.5+0.2(1.654))=f(0.2,\,0.8308)=0.8308-0.04+1=1.7908,\\
+w_1&=0.5+\tfrac{0.2}{6}\left(1.5+3.28+3.308+1.7908\right)=0.5+\tfrac{0.2}{6}(9.8788)=0.829293.
+\end{align*}
+\final{y(0.2)\approx0.82929}
+(c) Exact $y(0.2)=1.44-0.5e^{0.2}=0.829299$.
+Euler error $=0.029299$; RK4 error $=5.3\times10^{-6}$, which is about $5500$ times smaller.
+\end{solution}
+
+\begin{solution}{13. Answers: $S_4=1.10000$; bound $0.01667$; $n=46$}
+(a) $h=0.5$; nodes $1,1.5,2,2.5,3$; $f=1,\ \tfrac23,\ \tfrac12,\ 0.4,\ \tfrac13$.
+\[
+S_4=\frac{0.5}{3}\left[1+4\left(\tfrac23\right)+2\left(\tfrac12\right)+4(0.4)+\tfrac13\right]
+=\frac16(6.6)=1.10000.
+\]
+(b) $\max_{[1,3]}|f^{(4)}|=24$ (at $x=1$), so
+$|E|\le\dfrac{h^4}{180}(b-a)\cdot24=\dfrac{0.0625\cdot2\cdot24}{180}\approx0.016667$.
+Actual error: $|1.1-\ln3|=0.001388$, well within the bound.
+
+(c) With $h=2/n$:
+$\dfrac{(2/n)^4}{180}\cdot2\cdot24\le10^{-6}\iff n^4\ge\dfrac{16\cdot48}{180}\times10^6
+\approx4.267\times10^6\iff n\ge45.45$. So the smallest even $n$ is $46$.
+\end{solution}
+
+\subsection*{Part 3}
+
+\begin{solution}{14. Answer: $w_2\approx1.21608$}
+$f(t_1,w_1)=0.829293-0.04+1=1.789293$ and $f(t_0,w_0)=1.5$.
+\[
+w_2=0.829293+0.1\left[3(1.789293)-1.5\right]=0.829293+0.386788=1.216081.
+\]
+Exact $y(0.4)=1.214088$, so the error is $\approx0.0020$, much better than Euler's $0.062$.\\
+AB2 needs \emph{two} previous values ($w_i$ and $w_{i-1}$). At the first step only
+$w_0$ is known, so $w_1$ must come from a one-step method (RK4 here).
+\end{solution}
+
+\end{document}

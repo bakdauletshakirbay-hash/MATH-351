@@ -1,0 +1,332 @@
+\input{../preamble}
+\fancyhead[L]{Math 351 Numerical Methods --- Predicted Final}
+\fancyhead[R]{Mock Final B (Fall 2026)}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Math 351 1L/2L Numerical Methods with Applications}\\[2pt]
+  {\large Mock Final Exam B --- Fall 2026 (prediction)}\\[2pt]
+  {\small Practice exam built from the patterns of the 2022 and 2025 finals and the Fall 2026 quizzes.\\
+  Not an official exam.}
+\end{center}
+
+\begin{center}
+\begin{tabular}{c|cccccccc|ccccc|c|c}
+\toprule
+Problem & 1&2&3&4&5&6&7&8 & 9&10&11&12&13 & 14 & Total\\
+Points  & 5&5&5&5&5&5&5&5 & 12&12&12&12&12 & 10 (bonus) & 100\,(+10)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[itemsep=0pt]
+  \item Suggested time limit: 120 minutes. You may use a calculator.
+  \item Show all your work neatly and clearly indicate your final answer.
+        Unless stated otherwise, report final answers to \textbf{five decimal places}.
+\end{itemize}
+
+\medskip
+\textbf{Gaussian quadrature on $[-1,1]$.} 2-point: nodes $\pm\frac{1}{\sqrt3}$, weights $1,1$.
+3-point: nodes $0,\pm\sqrt{0.6}$, weights $\frac89,\frac59,\frac59$.
+
+%======================================================================
+\section*{Part 1: Multiple Choice questions}
+%======================================================================
+\emph{Directions:} Mark the correct choice and write only one choice in the provided space.
+
+\begin{enumerate}
+\item \pts{5} Which second-order ODE is equivalent to the first-order system
+  \[ x'=y,\qquad y'=3x-2y+t\ ? \]
+  \begin{choices}
+    \item $x''-2x'+3x=t$
+    \item $x''+2x'-3x=t$
+    \item $x''+2x'+3x=t$
+    \item $x''-2x'-3x=t$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} The global error of Euler's method is $O(h)$. If the step size $h$ is
+  halved, the global error at a fixed time is approximately
+  \begin{choices}
+    \item unchanged
+    \item halved
+    \item divided by $4$
+    \item divided by $16$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} In Romberg integration, $R_{1,1}=T(h)$ and $R_{2,1}=T(h/2)$ are trapezoidal
+  approximations. The extrapolated value $R_{2,2}=\dfrac{4R_{2,1}-R_{1,1}}{3}$ is identical to
+  \begin{choices}
+    \item the composite trapezoidal rule with step $h/4$
+    \item the composite midpoint rule with step $h/2$
+    \item the composite Simpson's rule with step $h/2$
+    \item the two-point Gaussian rule
+  \end{choices}
+  \ans{}
+
+\item \pts{5} The two-point Gaussian quadrature rule applied to $\int_1^3f(x)\,dx$ is
+  \begin{choices}
+    \item $f\!\left(2-\frac1{\sqrt3}\right)+f\!\left(2+\frac1{\sqrt3}\right)$
+    \item $2\left[f\!\left(2-\frac1{\sqrt3}\right)+f\!\left(2+\frac1{\sqrt3}\right)\right]$
+    \item $\frac12\left[f\!\left(2-\frac1{\sqrt3}\right)+f\!\left(2+\frac1{\sqrt3}\right)\right]$
+    \item $f\!\left(1-\frac1{\sqrt3}\right)+f\!\left(1+\frac1{\sqrt3}\right)$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} Let $P_3$ interpolate $f(x)=x^4$ at the nodes $0,1,2,3$. What is the
+  error $|f(1.5)-P_3(1.5)|$?
+  \begin{inlinechoices}
+    \item 0 \item $\frac38$ \item $\frac9{16}$ \item $\frac{15}{16}$
+  \end{inlinechoices}
+  \ans{}
+
+\item \pts{5} For $I=\int_0^1e^x\,dx$, which statement is TRUE?
+  \begin{choices}
+    \item Both the trapezoidal and midpoint rules overestimate $I$.
+    \item The trapezoidal rule overestimates $I$ and the midpoint rule underestimates $I$.
+    \item The trapezoidal rule underestimates $I$ and the midpoint rule overestimates $I$.
+    \item Both rules are exact because $e^x$ is smooth.
+  \end{choices}
+  \ans{}
+
+\item \pts{5} The two-step Adams--Bashforth method for $y'=f(t,y)$ (with $f_i=f(t_i,w_i)$) is
+  \begin{choices}
+    \item $w_{i+1}=w_i+\frac h2\left(3f_i-f_{i-1}\right)$
+    \item $w_{i+1}=w_i+\frac h2\left(f_i+f_{i-1}\right)$
+    \item $w_{i+1}=w_i+\frac h2\left(3f_i+f_{i-1}\right)$
+    \item $w_{i+1}=w_i+h\left(3f_i-f_{i-1}\right)$
+  \end{choices}
+  \ans{}
+
+\item \pts{5} The bisection method is applied on $[0,1]$. What is the minimum number of
+  iterations that guarantees $|p_n-p|<10^{-3}$ (use $|p_n-p|\le\frac{b-a}{2^n}$)?
+  \begin{inlinechoices}
+    \item 9 \item 10 \item 11 \item 1000
+  \end{inlinechoices}
+  \ans{}
+\end{enumerate}
+
+%======================================================================
+\section*{Part 2: Problems}
+%======================================================================
+\emph{Directions:} Present your solutions in the space provided. Show all your work
+neatly and concisely and clearly indicate your final answer.
+
+\begin{enumerate}\setcounter{enumi}{8}
+\item \textbf{(12 points)} Values of $f(x)=xe^x$ are given:
+  \[
+  \begin{array}{c|ccccc}
+    x & 1.8 & 1.9 & 2.0 & 2.1 & 2.2\\\hline
+    f(x) & 10.889365 & 12.703199 & 14.778112 & 17.148957 & 19.855030
+  \end{array}
+  \]
+  \begin{enumerate}[label=(\alph*)]
+    \item Approximate $f'(2.0)$ with the three-point midpoint formula
+      $\frac{f(x_0+h)-f(x_0-h)}{2h}$ for $h=0.1$ and $h=0.2$, and with the three-point
+      endpoint formula $\frac{-3f(x_0)+4f(x_0+h)-f(x_0+2h)}{2h}$ for $h=0.1$.
+    \item Apply Richardson extrapolation to the two midpoint values. Compare with the
+      five-point formula $\frac{f(x_0-2h)-8f(x_0-h)+8f(x_0+h)-f(x_0+2h)}{12h}$, $h=0.1$.
+    \item Approximate $f''(2.0)$ with $h=0.1$.
+  \end{enumerate}
+  (Exact: $f'(2)=3e^2=22.167168$, $f''(2)=4e^2=29.556224$.)
+
+\item \textbf{(12 points)} Use Romberg integration to approximate
+  $\displaystyle\int_1^3\frac1x\,dx$: compute $R_{1,1},R_{2,1},R_{3,1}$ (trapezoidal rule
+  with $1,2,4$ subintervals) and complete the table up to $R_{3,3}$. Compare with
+  $\ln3=1.098612$.
+
+\item \textbf{(12 points)} Let $I=\displaystyle\int_0^2e^{-x}\,dx$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Transform $I$ to an integral over $[-1,1]$.
+    \item Approximate $I$ with the 2-point and the 3-point Gaussian rules.
+    \item Compare with the (single) Simpson's rule on $[0,2]$ and with the exact value
+      $1-e^{-2}$.
+  \end{enumerate}
+
+\item \textbf{(12 points)} Consider the second-order IVP
+  \[ y''=-4y+t,\qquad y(0)=1,\quad y'(0)=0. \]
+  \begin{enumerate}[label=(\alph*)]
+    \item Rewrite it as a first-order system.
+    \item Use Euler's method with $h=0.1$ to approximate $y(0.2)$ and $y'(0.2)$.
+    \item Use one step of the midpoint method
+      $w_{i+1}=w_i+hf\!\left(t_i+\frac h2,\,w_i+\frac h2f(t_i,w_i)\right)$ with $h=0.2$ to
+      approximate $y(0.2)$ and $y'(0.2)$.
+  \end{enumerate}
+  (Exact: $y(t)=\cos2t-\frac18\sin2t+\frac t4$.)
+
+\item \textbf{(12 points)} A natural cubic spline $S$ is defined on $[0,2]$ by
+  \[
+  S(x)=\begin{cases}
+    S_0(x)=3+x-2x^3, & 0\le x\le 1,\\
+    S_1(x)=a+b(x-1)+c(x-1)^2+d(x-1)^3, & 1\le x\le 2.
+  \end{cases}
+  \]
+  Find $a$, $b$, $c$ and $d$, and verify both natural boundary conditions.
+
+  \hfill $a=\blank\quad b=\blank\quad c=\blank\quad d=\blank$
+\end{enumerate}
+
+%======================================================================
+\section*{Part 3: Bonus Question}
+%======================================================================
+\begin{enumerate}\setcounter{enumi}{13}
+\item \textbf{(10 points)} Consider $y'=-20y$, $y(0)=1$ (exact solution $e^{-20t}$).
+  \begin{enumerate}[label=(\alph*)]
+    \item Show that Euler's method gives $w_{i+1}=(1-20h)w_i$. For which $h$ does
+      $|w_i|$ stay bounded? Compute $w_1,w_2,w_3$ for $h=0.15$.
+    \item Show that the backward (implicit) Euler method
+      $w_{i+1}=w_i+hf(t_{i+1},w_{i+1})$ gives $w_{i+1}=\frac{w_i}{1+20h}$, and explain
+      why it is stable for every $h>0$.
+  \end{enumerate}
+\end{enumerate}
+
+%######################################################################
+\newpage
+\section*{Solutions}
+%######################################################################
+
+\subsection*{Part 1}
+
+\begin{solution}{1. Answer: B}
+$x''=y'=3x-2y+t=3x-2x'+t$, so $x''+2x'-3x=t$.
+\end{solution}
+
+\begin{solution}{2. Answer: B}
+Error $\approx Ch$, so $C(h/2)=\tfrac12Ch$. (C would be correct for an $O(h^2)$ method,
+D for RK4.)
+\end{solution}
+
+\begin{solution}{3. Answer: C}
+$\frac{4T(h/2)-T(h)}{3}$ is exactly composite Simpson with step $h/2$. For example, with
+one panel:
+$\frac43\cdot\frac h4[f_0+2f_{1/2}+f_1]-\frac13\cdot\frac h2[f_0+f_1]
+=\frac h6[f_0+4f_{1/2}+f_1]$.
+\end{solution}
+
+\begin{solution}{4. Answer: A}
+$x=\frac{b-a}{2}t+\frac{a+b}{2}=t+2$ and $dx=\frac{b-a}{2}dt=dt$. So
+$\int_1^3f\,dx=\int_{-1}^1f(t+2)\,dt\approx f(2-\tfrac1{\sqrt3})+f(2+\tfrac1{\sqrt3})$.
+\end{solution}
+
+\begin{solution}{5. Answer: C ($9/16$)}
+$f(x)-P_3(x)=\frac{f^{(4)}(\xi)}{4!}x(x-1)(x-2)(x-3)$ and $f^{(4)}\equiv24$, so the
+error is exactly $|1.5\cdot0.5\cdot(-0.5)(-1.5)|=0.5625=\frac9{16}$.
+\end{solution}
+
+\begin{solution}{6. Answer: B}
+$f''=e^x>0$ (convex). The trapezoid error is $-\frac{(b-a)^3}{12}f''(\xi)<0$, so it
+overestimates. The midpoint error is $+\frac{(b-a)^3}{24}f''(\xi)>0$, so it
+underestimates. Numerically: $T=1.8591$, $M=1.6487$, $I=1.7183$.
+\end{solution}
+
+\begin{solution}{7. Answer: A}
+AB2 integrates the linear interpolant of $f$ through $(t_{i-1},f_{i-1})$ and $(t_i,f_i)$
+over $[t_i,t_{i+1}]$, which gives $\frac h2(3f_i-f_{i-1})$. (B is the trapezoidal-type average.)
+\end{solution}
+
+\begin{solution}{8. Answer: B (10)}
+$\frac{1}{2^n}<10^{-3}\iff2^n>1000$. Since $2^9=512$ and $2^{10}=1024$, $n=10$.
+\end{solution}
+
+\subsection*{Part 2}
+
+\begin{solution}{9. Answers: (a) $22.228790$, $22.414163$, $22.032310$; (b) $22.166999$; (c) $29.5932$}
+(a)
+\begin{align*}
+h=0.1:&\quad \frac{17.148957-12.703199}{0.2}=22.228790,\\
+h=0.2:&\quad \frac{19.855030-10.889365}{0.4}=22.414163,\\
+\text{endpoint } h=0.1:&\quad \frac{-3(14.778112)+4(17.148957)-19.855030}{0.2}=22.032310.
+\end{align*}
+Errors: $0.0616$, $0.2470$ and $0.1349$. The midpoint formula is the more accurate
+3-point formula; its error constant is half that of the endpoint formula.
+
+(b) The midpoint error is $O(h^2)$, so
+\[
+N=22.228790+\frac{22.228790-22.414163}{3}=22.166999.
+\]
+The five-point formula gives
+$\dfrac{10.889365-8(12.703199)+8(17.148957)-19.855030}{1.2}=22.166999$, \emph{the same value}.
+Richardson extrapolation of the 3-point midpoint formula \emph{is} the 5-point formula.
+Error $\approx1.7\times10^{-4}$.
+
+(c) $f''(2.0)\approx\dfrac{17.148957-2(14.778112)+12.703199}{0.01}=29.5932$
+(error $\approx0.037$).
+\end{solution}
+
+\begin{solution}{10. Answer: $R_{3,3}=1.099259$}
+$f(x)=1/x$ on $[1,3]$:
+\begin{align*}
+R_{1,1}&=\tfrac22\left[1+\tfrac13\right]=1.333333,\\
+R_{2,1}&=\tfrac12\left[R_{1,1}+2f(2)\right]=\tfrac12[1.333333+1]=1.166667,\\
+R_{3,1}&=\tfrac12\left[R_{2,1}+1\cdot(f(1.5)+f(2.5))\right]=\tfrac12[1.166667+1.066667]=1.116667.
+\end{align*}
+Using $R_{i,j}=R_{i,j-1}+\dfrac{R_{i,j-1}-R_{i-1,j-1}}{4^{j-1}-1}$:
+\[
+\begin{array}{c|ccc}
+ & j=1 & j=2 & j=3\\\hline
+i=1 & 1.333333 & & \\
+i=2 & 1.166667 & 1.111111 & \\
+i=3 & 1.116667 & 1.100000 & \mathbf{1.099259}
+\end{array}
+\]
+$R_{2,2}=1.166667+\frac{1.166667-1.333333}{3}=1.111111$,
+$R_{3,2}=1.116667+\frac{1.116667-1.166667}{3}=1.1$,
+$R_{3,3}=1.1+\frac{1.1-1.111111}{15}=1.099259$.\\
+Error of $R_{3,3}$: $|1.099259-1.098612|=6.5\times10^{-4}$.
+($R_{3,2}=1.1$ equals composite Simpson with $n=4$, as in MC 3.)
+\end{solution}
+
+\begin{solution}{11. Answers: $G_2=0.86183$, $G_3=0.86464$, Simpson $0.86895$, exact $0.86466$}
+(a) $x=t+1$, $dx=dt$: $\displaystyle I=\int_{-1}^1e^{-(t+1)}\,dt$.
+
+(b) 2-point: nodes $x=1\mp\frac1{\sqrt3}=0.422650,\ 1.577350$:
+\[ G_2=e^{-0.422650}+e^{-1.577350}=0.655308+0.206522=0.861830. \]
+3-point: nodes $x=1-\sqrt{0.6},\,1,\,1+\sqrt{0.6}=0.225403,\ 1,\ 1.774597$:
+\[ G_3=\tfrac59(0.798194)+\tfrac89(0.367879)+\tfrac59(0.169552)=0.864641. \]
+(c) Simpson: $\frac13\left[1+4e^{-1}+e^{-2}\right]=0.868951$. Exact: $1-e^{-2}=0.864665$.\\
+Errors: $G_2$: $2.8\times10^{-3}$, $G_3$: $2.4\times10^{-5}$, Simpson: $4.3\times10^{-3}$.
+With only two function evaluations, Gauss beats Simpson (which uses three).
+\end{solution}
+
+\begin{solution}{12. Answers: Euler $(0.96,\,-0.79)$; midpoint $(0.92,\,-0.78)$}
+(a) Let $u_1=y$, $u_2=y'$:
+\[ u_1'=u_2,\qquad u_2'=-4u_1+t,\qquad u_1(0)=1,\ u_2(0)=0. \]
+(b) $h=0.1$:
+\begin{align*}
+t=0.1:&\quad u_1=1+0.1(0)=1,\qquad u_2=0+0.1(-4+0)=-0.4,\\
+t=0.2:&\quad u_1=1+0.1(-0.4)=0.96,\qquad u_2=-0.4+0.1(-4(1)+0.1)=-0.79.
+\end{align*}
+(c) $h=0.2$: $k_1=f(0,(1,0))=(0,\,-4)$.\\
+Midpoint state: $(1,0)+0.1(0,-4)=(1,-0.4)$ at $t=0.1$, so $k_2=(-0.4,\ -4(1)+0.1)=(-0.4,-3.9)$.\\
+$w_1=(1,0)+0.2(-0.4,-3.9)=(0.92,\ -0.78)$.\\
+Exact: $y(0.2)=0.922384$, $y'(0.2)=-0.759102$. The midpoint errors ($0.0024$, $0.021$)
+are smaller than Euler's ($0.038$, $0.031$).
+\end{solution}
+
+\begin{solution}{13. Answer: $a=2,\ b=-5,\ c=-6,\ d=2$}
+$S_0(x)=3+x-2x^3$, $S_0'(x)=1-6x^2$, $S_0''(x)=-12x$.
+\begin{align*}
+a&=S_0(1)=3+1-2=2, & b&=S_0'(1)=1-6=-5, & 2c&=S_0''(1)=-12\Rightarrow c=-6.
+\end{align*}
+Natural at $x=2$: $S_1''(2)=2c+6d=-12+6d=0\Rightarrow d=2$.\\
+Check at $x=0$: $S_0''(0)=0$ \correct.
+\final{S_1(x)=2-5(x-1)-6(x-1)^2+2(x-1)^3}
+\end{solution}
+
+\subsection*{Part 3}
+
+\begin{solution}{14.}
+(a) $w_{i+1}=w_i+h(-20w_i)=(1-20h)w_i$, so $w_i=(1-20h)^i$. This stays bounded iff
+$|1-20h|\le1\iff0<h\le0.1$ (decay without oscillation needs $h<0.05$).\\
+$h=0.15$: the factor is $-2$, so $w_1=-2$, $w_2=4$, $w_3=-8$. The numerical solution blows
+up, while the true solution decays to 0.
+
+(b) $w_{i+1}=w_i-20hw_{i+1}\Rightarrow(1+20h)w_{i+1}=w_i\Rightarrow w_{i+1}=\dfrac{w_i}{1+20h}$.
+Since $0<\frac1{1+20h}<1$ for every $h>0$, the iterates always decay
+(e.g.\ $h=0.15$: factor $0.25$).
+Implicit methods are preferred for \emph{stiff} problems like this one.
+\end{solution}
+
+\end{document}

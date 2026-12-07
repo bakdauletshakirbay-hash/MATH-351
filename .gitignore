@@ -8,3 +8,4 @@
 # compiled PDFs live in pdf/ (copied by build.sh)
 fall-2026/*.pdf
 past-exams/*.pdf
+final-prediction/*.pdf

@@ -3,6 +3,17 @@
 Exam and quiz questions typeset in LaTeX. In every file the questions come first and
 **full worked solutions are at the end**, so you can solve the problems first and then check.
 
+## Final exam prediction (Fall 2026)
+
+Mock finals and a topic-by-topic practice set, based on what repeated on past finals:
+see [`final-prediction/`](final-prediction/README.md).
+
+| Document | PDF |
+|---|---|
+| Mock Final A | [PDF](pdf/final-prediction-mock-final-A.pdf) |
+| Mock Final B | [PDF](pdf/final-prediction-mock-final-B.pdf) |
+| Practice problems by topic | [PDF](pdf/final-prediction-practice-by-topic.pdf) |
+
 ## Contents
 
 | Document | LaTeX source | PDF |
